@@ -464,7 +464,7 @@
   #choices-layer {
     position: absolute;
     inset: 0;
-    z-index: 18;
+    z-index: 32;
     display: none;
     flex-direction: column;
     align-items: center;
@@ -2066,6 +2066,7 @@ function renderChars(chars, speakerId, emote) {
     const imgSrc = info.imgs && (info.imgs[stateName] || info.imgs.default);
     if (imgSrc) {
       const img = document.createElement("img");
+      img.decoding = "sync";
       img.src = imgSrc;
       img.alt = info.name;
       slot.appendChild(img);
@@ -2212,8 +2213,10 @@ function showChoices(prompt, options) {
     const btn = document.createElement("button");
     btn.className = "choice-btn" + (opt.special ? " harem-choice" : "");
     btn.textContent = opt.label;
-    btn.onclick = () => {
+    btn.onclick = (ev) => {
+      if (ev) ev.stopPropagation();
       beep(660, 0.08, 0.06);
+      choicesLayer.style.display = "none";
       if (opt.add) {
         Object.entries(opt.add).forEach(([k, v]) => {
           state.aff[k] = Math.min(6, (state.aff[k] || 0) + v);
@@ -2500,6 +2503,30 @@ ensureAudioRunning();
     }
   }, { passive: true });
 });
+
+
+/* 모든 배경·스탠딩 이미지 미리 불러오기 (표정 전환 지연/깜빡임 0ms!) */
+const __imgCache = [];
+function preloadAllAssets() {
+  Object.values(BG_IMAGES).forEach((url) => {
+    if (!url) return;
+    const im = new Image();
+    im.decoding = "sync";
+    im.src = url;
+    __imgCache.push(im);
+  });
+  Object.values(CHAR_INFO).forEach((info) => {
+    if (!info || !info.imgs) return;
+    Object.values(info.imgs).forEach((url) => {
+      if (!url) return;
+      const im = new Image();
+      im.decoding = "sync";
+      im.src = url;
+      __imgCache.push(im);
+    });
+  });
+}
+preloadAllAssets();
 
 /* 타이틀 왼쪽 위 안쨩이 두 표정 번갈아 전환 (위치 고정) */
 let chibiToggle = false;
