@@ -1265,7 +1265,19 @@ const SCENES = {
       { s: "math_teacher", t: "….알겠어요.", c: [], bg: "class" },
       { s: "math_teacher", t: "나머지는 다 했죠?", c: [], bg: "class" },
       { s: "math_teacher", t: "시라이시양과 시노노메군은 끝나고 잠깐 내려오도록 해요.", c: [], bg: "class" },
-      { s: "akito_an", t: "…네.", c: [["akito","default"],["an","panic"]], bg: "class" }
+      { s: "akito_an", t: "…네.", c: [["akito","default"],["an","panic"]], bg: "class" },
+      { s: null, t: "", c: [], bg: "class", sfx: "bell_end" },
+      { s: "akito", t: "하씨,괜히말했네.", c: [["akito","default"],["an","panic"]], bg: "class" },
+      { s: "an", t: "에이~ 솔직한게 좋지~", c: [["akito","default"],["an","happy"]], bg: "class" },
+      { s: "an", t: "비록 혼나겠지만…ㅎ", c: [["akito","default"],["an","panic"]], bg: "class" },
+      { s: "akito", t: "…하아. 좋긴 뭐가 좋아. 빨리 가자.", c: [["akito","default"],["an","panic"]], bg: "class" },
+      { s: null, t: "", c: [], bg: "hallway", fade: true, sfx: "stairs_down" },
+      { s: "math_teacher", t: "아, 왔군요.", c: [], bg: "hallway" },
+      { s: null, t: "", c: [], bg: "hallway", sfx: "heavy_give" },
+      { s: "an", t: "선생님…이,이건…?", c: [["akito","default"],["an","panic"]], bg: "hallway" },
+      { s: "akito", t: "……", c: [["akito","default"],["an","panic"]], bg: "hallway" },
+      { s: "math_teacher", t: "벌이랍니다~ 후후.", c: [], bg: "hallway" },
+      { s: "math_teacher", t: "5층에 특별실까지 이걸 좀 옮겨주실래요~?", c: [], bg: "hallway" }
     ],
     next: "day1_hub"
   },
@@ -1981,6 +1993,59 @@ function playExclaimSFX() {
   } catch (e) {}
 }
 
+
+function playStairsDownSFX() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    const now = audioCtx.currentTime;
+    // 계단 5걸음 내려가는 발소리 (조금씩 또렷해짐)
+    [0.0, 0.34, 0.68, 1.02, 1.38].forEach((off, idx) => {
+      const vol = 0.14 + idx * 0.035;
+      const osc = audioCtx.createOscillator();
+      const og = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(145 - idx * 8, now + off);
+      osc.frequency.exponentialRampToValueAtTime(48, now + off + 0.09);
+      og.gain.setValueAtTime(vol, now + off);
+      og.gain.exponentialRampToValueAtTime(0.001, now + off + 0.11);
+      osc.connect(og); og.connect(audioCtx.destination);
+      osc.start(now + off); osc.stop(now + off + 0.13);
+    });
+  } catch (e) {}
+}
+
+function playHeavyGiveSFX() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    const now = audioCtx.currentTime;
+    // 무거운 상자/책더미 턱! 건네는 묵직한 소리
+    const osc = audioCtx.createOscillator();
+    const og = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(115, now);
+    osc.frequency.exponentialRampToValueAtTime(36, now + 0.24);
+    og.gain.setValueAtTime(0.42, now);
+    og.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+    osc.connect(og); og.connect(audioCtx.destination);
+    osc.start(now); osc.stop(now + 0.3);
+
+    const dur = 0.22;
+    const bufSize = Math.floor(audioCtx.sampleRate * dur);
+    const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+    const src = audioCtx.createBufferSource(); src.buffer = buf;
+    const flt = audioCtx.createBiquadFilter(); flt.type = "lowpass"; flt.frequency.setValueAtTime(520, now);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.24, now); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    src.connect(flt); flt.connect(g); g.connect(audioCtx.destination); src.start(now);
+  } catch (e) {}
+}
+
 function renderChars(chars, speakerId, emote) {
   charLayer.innerHTML = "";
   let list = Array.isArray(chars) ? chars.slice() : [];
@@ -2079,16 +2144,18 @@ function renderCurrentLine() {
   }
   const tpBanner = document.getElementById("timepass-banner");
   if (tpBanner) tpBanner.style.display = "none";
-  const allSfx = ["stairs", "walk_end", "bell", "bell_morning", "bell_start", "bell_end", "bell_closing", "bag", "write", "door", "stand", "chalk_time", "smile_pause"];
+  const allSfx = ["stairs", "stairs_down", "heavy_give", "walk_end", "bell", "bell_morning", "bell_start", "bell_end", "bell_closing", "bag", "write", "door", "stand", "chalk_time", "smile_pause"];
   if (allSfx.includes(line.sfx)) {
     speakerTag.style.display = "none";
     dialogueBox.style.display = "none";
-    if (["bell", "bell_morning", "bell_start", "bell_end", "bell_closing", "stairs", "walk_end", "door"].includes(line.sfx)) {
+    if (["bell", "bell_morning", "bell_start", "bell_end", "bell_closing", "stairs", "stairs_down", "walk_end", "door"].includes(line.sfx)) {
       charLayer.innerHTML = "";
     } else if (line.c && line.c.length) {
       renderChars(line.c, null, null);
     }
     if (line.sfx === "stairs") playStairsSFX();
+    if (line.sfx === "stairs_down") playStairsDownSFX();
+    if (line.sfx === "heavy_give") playHeavyGiveSFX();
     if (line.sfx === "bell" || line.sfx === "bell_end") playSchoolBellSFX("end");
     if (line.sfx === "bell_morning") playSchoolBellSFX("morning");
     if (line.sfx === "bell_start") playSchoolBellSFX("start");
@@ -2104,7 +2171,7 @@ function renderCurrentLine() {
     if (window.__sfxNextTimer) clearTimeout(window.__sfxNextTimer);
     const waitMap = {
       bell: 4500, bell_end: 4500, bell_morning: 3800, bell_start: 4200, bell_closing: 4500,
-      stairs: 2300, walk_end: 1500, bag: 1100, write: 1200, door: 850,
+      stairs: 2300, stairs_down: 2000, heavy_give: 900, walk_end: 1500, bag: 1100, write: 1200, door: 850,
       stand: 900, chalk_time: 2300, smile_pause: 1600
     };
     const waitMs = waitMap[line.sfx] || 1200;
