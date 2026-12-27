@@ -1257,7 +1257,15 @@ const SCENES = {
     bg: "class",
     day: "DAY 1 · 1교시 끝",
     lines: [
-      { s: "akito", t: "(다음 대사를 알려 주시면 바로 채울게요!)", c: [["akito","default"],["an","happy"]], bg: "class" }
+      { s: "akito", t: "…", c: [["akito","default"],["an","betrayed"]], bg: "class" },
+      { s: null, t: "", c: [["akito","default"],["an","betrayed"]], bg: "class", sfx: "stand" },
+      { s: "akito", t: "선생님..그.", c: [["akito","default"],["an","betrayed"]], bg: "class" },
+      { s: "akito", t: "저도 덜했습니다.", c: [["akito","default"],["an","curious"]], bg: "class" },
+      { s: "an", t: "….", c: [["akito","default"],["an","curious"]], bg: "class" },
+      { s: "math_teacher", t: "….알겠어요.", c: [], bg: "class" },
+      { s: "math_teacher", t: "나머지는 다 했죠?", c: [], bg: "class" },
+      { s: "math_teacher", t: "시라이시양과 시노노메군은 끝나고 잠깐 내려오도록 해요.", c: [], bg: "class" },
+      { s: "akito_an", t: "…네.", c: [["akito","default"],["an","panic"]], bg: "class" }
     ],
     next: "day1_hub"
   },
