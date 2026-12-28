@@ -1150,6 +1150,27 @@
   }
   /* === END SOLID SOFT PINK THEME === */
 
+
+  /* === FULL-SCREEN SOFT PINK TINT OVERLAY (원본 그림 무수정, CSS 필터만!) === */
+  #stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 186, 214, 0.16);
+    pointer-events: none;
+    z-index: 99;
+    mix-blend-mode: soft-light;
+  }
+  #stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 200, 224, 0.11);
+    pointer-events: none;
+    z-index: 98;
+  }
+  /* === END FULL-SCREEN SOFT PINK TINT === */
+
 </style>
 </head>
 <body>
