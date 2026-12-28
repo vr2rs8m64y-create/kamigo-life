@@ -1202,6 +1202,28 @@
   .char-slot[data-char="an"].an-run-right {
     animation: anRunOutRight 0.55s cubic-bezier(.45,.02,.8,.3) forwards;
   }
+  @-webkit-keyframes akitoWalkSteps {
+    0%   { -webkit-transform: translate(-10cqi, 0); transform: translate(-10cqi, 0); }
+    18%  { -webkit-transform: translate(-6cqi, 1.4cqi); transform: translate(-6cqi, 1.4cqi); }
+    34%  { -webkit-transform: translate(-3cqi, 0.2cqi); transform: translate(-3cqi, 0.2cqi); }
+    52%  { -webkit-transform: translate(0.5cqi, 1.6cqi); transform: translate(0.5cqi, 1.6cqi); }
+    68%  { -webkit-transform: translate(3.5cqi, 0.4cqi); transform: translate(3.5cqi, 0.4cqi); }
+    86%  { -webkit-transform: translate(7cqi, 1.7cqi); transform: translate(7cqi, 1.7cqi); }
+    100% { -webkit-transform: translate(10cqi, 0.5cqi); transform: translate(10cqi, 0.5cqi); }
+  }
+  @keyframes akitoWalkSteps {
+    0%   { -webkit-transform: translate(-10cqi, 0); transform: translate(-10cqi, 0); }
+    18%  { -webkit-transform: translate(-6cqi, 1.4cqi); transform: translate(-6cqi, 1.4cqi); }
+    34%  { -webkit-transform: translate(-3cqi, 0.2cqi); transform: translate(-3cqi, 0.2cqi); }
+    52%  { -webkit-transform: translate(0.5cqi, 1.6cqi); transform: translate(0.5cqi, 1.6cqi); }
+    68%  { -webkit-transform: translate(3.5cqi, 0.4cqi); transform: translate(3.5cqi, 0.4cqi); }
+    86%  { -webkit-transform: translate(7cqi, 1.7cqi); transform: translate(7cqi, 1.7cqi); }
+    100% { -webkit-transform: translate(10cqi, 0.5cqi); transform: translate(10cqi, 0.5cqi); }
+  }
+  .char-slot[data-char="akito"].akito-walk-steps {
+    -webkit-animation: akitoWalkSteps 2.1s ease-in-out both;
+    animation: akitoWalkSteps 2.1s ease-in-out both;
+  }
   @keyframes toyaPace {
     0%   { transform: translate(-24cqi, 0); }
     16%  { transform: translate(-14cqi, -1.2cqi); }
@@ -1709,7 +1731,7 @@ const SCENES = {
     bg: "hallway",
     day: "DAY 1 · 점심시간",
     lines: [
-      { s: null, t: "", c: [], bg: "hallway", fade: true, sfx: "walk_steps" },
+      { s: null, t: "", c: [["akito","default"]], solo: true, bg: "hallway", fade: true, sfx: "walk_steps", fx: "akito_walk_steps" },
       { s: null, t: "", c: [["toya","default"]], solo: true, bg: "hallway", sfx: "thud3", fx: "toya_pace" },
       { s: "akito", t: "뭐야, 쟤 뭐 하는 거야?", c: [["akito","talk"]], bg: "hallway" },
       { s: "akito", t: "토우야잖아. 혼자 뭐 하는 거지?", c: [["akito","talk"]], bg: "hallway" },
@@ -2994,6 +3016,12 @@ function renderCurrentLine() {
     setTimeout(() => {
       const anS = document.querySelector(".char-slot[data-char=\"an\"]");
       if (anS) anS.classList.add("an-run-right");
+    }, 30);
+  }
+  if (line.fx === "akito_walk_steps") {
+    setTimeout(() => {
+      const akS = document.querySelector('.char-slot[data-char="akito"]');
+      if (akS) akS.classList.add("akito-walk-steps");
     }, 30);
   }
   if (line.fx === "toya_pace") {
