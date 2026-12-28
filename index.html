@@ -1206,6 +1206,57 @@
     font-family: "JuaLocal", "Jua", sans-serif !important;
   }
 
+
+  /* === RESCUE SCENE CINEMATIC FX === */
+  @keyframes stageBigShake {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-18px, 10px) rotate(-0.8deg); }
+    25% { transform: translate(16px, -12px) rotate(0.7deg); }
+    40% { transform: translate(-14px, -8px) rotate(-0.5deg); }
+    55% { transform: translate(12px, 10px) rotate(0.4deg); }
+    70% { transform: translate(-8px, -6px); }
+    85% { transform: translate(6px, 4px); }
+  }
+  #stage.fx-shake {
+    animation: stageBigShake 0.65s ease-out both;
+  }
+  #blink-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 97;
+    background: linear-gradient(180deg, rgba(16,8,14,0.92) 0%, rgba(16,8,14,0.45) 35%, rgba(16,8,14,0.45) 65%, rgba(16,8,14,0.92) 100%);
+    opacity: 0;
+  }
+  @keyframes eyeBlinkTwice {
+    0% { opacity: 0; }
+    16% { opacity: 0.96; }
+    32% { opacity: 0.08; }
+    54% { opacity: 0.92; }
+    76% { opacity: 0.1; }
+    100% { opacity: 0; }
+  }
+  #blink-overlay.do-blink {
+    animation: eyeBlinkTwice 1.5s ease-in-out both;
+  }
+  #stage::before, #stage::after {
+    transition: background 1.8s ease, opacity 1.8s ease;
+  }
+  #stage.pink-deep::before {
+    background: rgba(255, 130, 185, 0.24) !important;
+  }
+  #stage.pink-deep::after {
+    background: radial-gradient(circle at 50% 42%, rgba(255, 175, 215, 0.18), rgba(255, 110, 175, 0.36)) !important;
+  }
+  .char-slot[data-char="akito"].akito-close {
+    transform: scale(1.18) translateY(3.2cqi);
+    transition: transform 0.6s cubic-bezier(.22,.85,.32,1);
+  }
+  .char-slot[data-char="akito"].akito-closer {
+    transform: scale(1.36) translateY(5.6cqi);
+    transition: transform 0.95s cubic-bezier(.22,.85,.32,1);
+  }
+
 </style>
 </head>
 <body>
@@ -1297,6 +1348,7 @@
     </div>
 
     <div id="timepass-banner">— 잠시 후 —</div>
+    <div id="blink-overlay"></div>
 
     <!-- 엔딩 화면 -->
     <div id="ending-screen">
@@ -1549,8 +1601,12 @@ const SCENES = {
       { s: null, t: "", c: [], bg: "hallway", sfx: "stairs_heavy" },
       { s: "an", t: "우아아~무거워어~! 이 박스들 대체 뭐람~?!!", c: [["akito","panic_hw"],["an","panic"]], bg: "hallway" },
       { s: "an", t: "..! 꺅!!", c: [["akito","panic_hw"],["an","shock_hw"]], bg: "hallway", emote: "bang" },
-      { s: null, t: "", c: [], bg: "hallway", sfx: "crash" },
-      { s: "akito", t: "어이 안!", c: [["akito","panic_hw"],["an","shock_hw"]], bg: "hallway" }
+      { s: null, t: "", c: [], bg: "hallway", sfx: "crash", fx: "shake" },
+      { s: null, t: "", c: [["akito","panic_hw"]], bg: "hallway", sfx: "grab", fx: "akito_close" },
+      { s: "akito", t: "어이 안…!", c: [["akito","panic_hw"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_blink" },
+      { s: "akito", t: "괜찮아?!!", c: [["akito","panic_hw"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_pink" },
+      { s: "an", t: "아…엇,어어…", c: [["akito","panic_hw"]], bg: "hallway", fx: "akito_closer_pink" },
+      { s: "an", t: "괜찮…아..", c: [["akito","panic_hw"]], bg: "hallway", fx: "akito_closer_pink" }
     ],
     next: "day1_hub"
   },
@@ -2341,6 +2397,51 @@ function playStairsHeavySFX() {
   } catch (e) {}
 }
 
+function playGrabSFX() {
+  try {
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(160, now);
+    osc.frequency.exponentialRampToValueAtTime(52, now + 0.085);
+    g.gain.setValueAtTime(0.45, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.11);
+    // crisp fabric snap noise
+    const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.055), ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.015));
+    const noise = ctx.createBufferSource(); noise.buffer = buf;
+    const ng = ctx.createGain(); ng.gain.setValueAtTime(0.28, now);
+    noise.connect(ng); ng.connect(ctx.destination);
+    noise.start(now);
+  } catch (e) {}
+}
+
+function playHeartbeatSFX() {
+  try {
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+    [0, 0.24, 0.92, 1.16].forEach((offset, idx) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      const peak = (idx % 2 === 0) ? 0.42 : 0.3;
+      const f0 = (idx % 2 === 0) ? 74 : 62;
+      osc.frequency.setValueAtTime(f0, now + offset);
+      osc.frequency.exponentialRampToValueAtTime(34, now + offset + 0.16);
+      g.gain.setValueAtTime(0.0001, now + offset);
+      g.gain.linearRampToValueAtTime(peak, now + offset + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.2);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now + offset); osc.stop(now + offset + 0.22);
+    });
+  } catch (e) {}
+}
+
 function playCrashSFX() {
   if (!soundOn) return;
   try {
@@ -2503,6 +2604,37 @@ function renderCurrentLine() {
     if (line.sfx === "stairs_down") playStairsDownSFX();
     if (line.sfx === "stairs_heavy") playStairsHeavySFX();
     if (line.sfx === "crash") playCrashSFX();
+    if (line.sfx === "grab") playGrabSFX();
+    if (line.sfx === "heartbeat") playHeartbeatSFX();
+    const stageElFx = document.getElementById("stage");
+    const blinkElFx = document.getElementById("blink-overlay");
+    if (stageElFx) {
+      stageElFx.classList.remove("fx-shake");
+      if (line.fx === "shake") {
+        void stageElFx.offsetWidth;
+        stageElFx.classList.add("fx-shake");
+      }
+      if (line.fx === "akito_closer_pink") {
+        stageElFx.classList.add("pink-deep");
+      } else {
+        stageElFx.classList.remove("pink-deep");
+      }
+    }
+    if (blinkElFx) {
+      blinkElFx.classList.remove("do-blink");
+      if (line.fx === "akito_closer_blink") {
+        void blinkElFx.offsetWidth;
+        blinkElFx.classList.add("do-blink");
+      }
+    }
+    setTimeout(() => {
+      const akSlot = document.querySelector(".char-slot[data-char=\"akito\"]");
+      if (akSlot) {
+        akSlot.classList.remove("akito-close", "akito-closer");
+        if (line.fx === "akito_close") akSlot.classList.add("akito-close");
+        if (line.fx === "akito_closer_blink" || line.fx === "akito_closer_pink") akSlot.classList.add("akito-closer");
+      }
+    }, 20);
     if (line.sfx === "heavy_give") playHeavyGiveSFX();
     if (line.sfx === "bell" || line.sfx === "bell_end") playSchoolBellSFX("end");
     if (line.sfx === "bell_morning") playSchoolBellSFX("morning");
