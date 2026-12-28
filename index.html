@@ -1194,6 +1194,9 @@
     transform: translateX(10cqi);
     transition: transform 0.65s cubic-bezier(.22,.85,.32,1);
   }
+  .char-slot[data-char="akito"].akito-step-in-hold {
+    transform: translateX(10cqi);
+  }
   @keyframes anRunOutRight {
     0% { transform: translateX(0) rotate(0deg); opacity: 1; }
     18% { transform: translateX(-3cqi) rotate(-4deg); opacity: 1; }
@@ -1690,9 +1693,9 @@ const SCENES = {
       { s: "an", t: "아…! 괘,괜찮아…!", c: [["akito","sweat"],["an","fluster_hw"]], bg: "hallway", sfx: "heartbeat", fx: "silence_hb" },
       { s: "an", t: "으,으아…! 사,상자가 떨어졌네..! 빠,빨리 주워야겠다아…~! 하,하핫…!", c: [["akito","sweat"],["an","panic_end"]], bg: "hallway", sfx: "heartbeat", fx: "silence_hb" },
       { s: "akito", t: "….어이,진짜 괜찮냐? 얼굴 빨개졌다고.", c: [["akito","hand_talk_calm"],["an","panic_end"]], bg: "hallway", sfx: "heartbeat", fx: "akito_step_in" },
-      { s: "an", t: "…!!", c: [["akito","hand_talk_calm"],["an","shock_hw"]], bg: "hallway", sfx: "surprise_hb", fx: "silence_hb", emote: "bang" },
-      { s: "an", t: "괘,괜찮으니까아아..!!!!", c: [["akito","sweat"],["an","blush_fluster"]], bg: "hallway", sfx: "heartbeat_loud", fx: "silence_hb" },
-      { s: null, t: "", c: [["akito","sweat"],["an","blush_fluster"]], bg: "hallway", sfx: "run_away", fx: "an_run_right" },
+      { s: "an", t: "…!!", c: [["akito","hand_talk_calm"],["an","shock_hw"]], bg: "hallway", sfx: "surprise_hb", fx: "silence_hb", emote: "bang", keepStepIn: true },
+      { s: "an", t: "괘,괜찮으니까아아..!!!!", c: [["akito","sweat"],["an","blush_fluster"]], bg: "hallway", sfx: "heartbeat_loud", fx: "silence_hb", keepStepIn: true },
+      { s: null, t: "", c: [["akito","sweat"],["an","blush_fluster"]], bg: "hallway", sfx: "run_away", fx: "an_run_right", keepStepIn: true },
       { s: "akito", t: "어,어이 안…!", c: [["akito","panic_talk"]], bg: "hallway", fx: "after_run" },
       { s: "akito", t: "….", c: [["akito","sweat"]], bg: "hallway", fx: "after_run" },
       { s: "akito", t: "안녀석…! 박스를 다 두고…!", c: [["akito","wtf_math"]], bg: "hallway", fx: "after_run", emote: "angry" },
@@ -3026,6 +3029,10 @@ function renderCurrentLine() {
       const akS = document.querySelector(".char-slot[data-char=\"akito\"]");
       if (akS) akS.classList.add("akito-step-in");
     }, 30);
+  }
+  if (line.keepStepIn) {
+    const akS = document.querySelector(".char-slot[data-char=\"akito\"]");
+    if (akS) akS.classList.add("akito-step-in-hold");
   }
   if (line.fx === "an_run_right") {
     setTimeout(() => {
