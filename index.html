@@ -259,10 +259,30 @@
   }
   /* 살짝 들썩/진동 연출 (럭키~~♪) */
 
-  #char-layer { align-items: flex-start; overflow: hidden; }
-  .char-slot[data-char="akito"] { height: 128%; position: relative; top: 1.74cqi; }
-  .char-slot[data-char="an"]    { height: 92%;  position: relative; top: 6.86cqi; }
-  .char-slot[data-char="toya"]  { height: 132%; position: relative; top: 0.45cqi; }
+  #char-layer {
+    align-items: flex-start;
+    overflow: hidden;
+    padding-bottom: 0 !important;
+  }
+  .char-slot img { max-height: none !important; }
+  .char-slot[data-char="akito"] {
+    height: 138% !important;
+    max-height: none !important;
+    position: relative;
+    top: 1.4cqi;
+  }
+  .char-slot[data-char="an"] {
+    height: 90% !important;
+    max-height: none !important;
+    position: relative;
+    top: 7.2cqi;
+  }
+  .char-slot[data-char="toya"] {
+    height: 142% !important;
+    max-height: none !important;
+    position: relative;
+    top: 0.2cqi;
+  }
 
   .char-slot.char-wiggle {
     animation: charHappyWiggle 0.42s ease-in-out 2;
