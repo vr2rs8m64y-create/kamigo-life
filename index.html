@@ -300,22 +300,13 @@
   }
 
   .char-slot.char-wiggle {
-    animation: charHappyWiggle 0.52s ease-in-out 2;
+    animation: charHappyWiggle 0.42s ease-in-out 2;
   }
   @keyframes charHappyWiggle {
-    0%, 100%% { transform: translate(0, 0); }
-    20%%      { transform: translate(-0.62cqi, -0.72cqi); }
-    45%%      { transform: translate(0.62cqi, -0.34cqi); }
-    70%%      { transform: translate(-0.42cqi, -0.6cqi); }
-  }
-  .char-slot.char-wiggle-more {
-    animation: charHappyWiggleMore 0.52s ease-in-out 3;
-  }
-  @keyframes charHappyWiggleMore {
-    0%%, 100%% { transform: translate(0, 0); }
-    20%%      { transform: translate(-0.9cqi, -1cqi); }
-    45%%      { transform: translate(0.9cqi, -0.48cqi); }
-    70%%      { transform: translate(-0.62cqi, -0.85cqi); }
+    0%, 100% { transform: translate(0, 0); }
+    20%      { transform: translate(-0.45cqi, -0.55cqi); }
+    45%      { transform: translate(0.45cqi, -0.25cqi); }
+    70%      { transform: translate(-0.3cqi, -0.45cqi); }
   }
   .char-slot.active {
     filter: none;
@@ -2425,8 +2416,7 @@ function renderChars(chars, speakerId, emote) {
       slot.appendChild(ph);
     }
     if ((emote === "wiggle" && isActive) || emote === "wiggle_both") {
-      if (emote === "wiggle_both" && id === "an") slot.classList.add("char-wiggle-more");
-      else slot.classList.add("char-wiggle");
+      slot.classList.add("char-wiggle");
     }
     if ((emote === "q" || emote === "bang" || emote === "bang_angry") && isActive) {
       const q = document.createElement("div");
