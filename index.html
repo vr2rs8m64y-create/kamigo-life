@@ -2137,6 +2137,7 @@ function renderChars(chars, speakerId, emote) {
     const isDim = stateName === "dim" || (speakerId && speakerId !== id && list.length > 1);
     const isActive = speakerId === id && !isDim;
     slot.className = "char-slot" + (isDim ? " dim" : "") + (isActive ? " active" : "");
+    slot.dataset.char = id;
 
     const imgSrc = info.imgs && (info.imgs[stateName] || info.imgs.default);
     if (imgSrc) {
