@@ -1065,9 +1065,9 @@
     animation: springPop 0.35s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
   }
   @keyframes sweatPop {
-    0% { opacity: 0; transform: translate(0.4cqi, -0.5cqi) scale(0.4) rotate(-22deg); }
-    60% { opacity: 1; transform: translate(-0.2cqi, 0.2cqi) scale(1.1) rotate(-22deg); }
-    100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(-22deg); }
+    0% { opacity: 0; transform: translate(0.4cqi, -0.3cqi) scale(0.4) rotate(110deg); }
+    60% { opacity: 1; transform: translate(-0.2cqi, 0.1cqi) scale(1.1) rotate(110deg); }
+    100% { opacity: 1; transform: translate(0, 0) scale(1) rotate(110deg); }
   }
   .char-emote-sweat-drops {
     position: absolute;
@@ -1203,22 +1203,22 @@
     animation: anRunOutRight 0.55s cubic-bezier(.45,.02,.8,.3) forwards;
   }
   @-webkit-keyframes akitoWalkSteps {
-    0%   { -webkit-transform: translate(-10cqi, 0); transform: translate(-10cqi, 0); }
-    18%  { -webkit-transform: translate(-6cqi, 1.4cqi); transform: translate(-6cqi, 1.4cqi); }
-    34%  { -webkit-transform: translate(-3cqi, 0.2cqi); transform: translate(-3cqi, 0.2cqi); }
-    52%  { -webkit-transform: translate(0.5cqi, 1.6cqi); transform: translate(0.5cqi, 1.6cqi); }
-    68%  { -webkit-transform: translate(3.5cqi, 0.4cqi); transform: translate(3.5cqi, 0.4cqi); }
-    86%  { -webkit-transform: translate(7cqi, 1.7cqi); transform: translate(7cqi, 1.7cqi); }
-    100% { -webkit-transform: translate(10cqi, 0.5cqi); transform: translate(10cqi, 0.5cqi); }
+    0%   { -webkit-transform: translateY(0); transform: translateY(0); }
+    18%  { -webkit-transform: translateY(0.65cqi); transform: translateY(0.65cqi); }
+    34%  { -webkit-transform: translateY(0.05cqi); transform: translateY(0.05cqi); }
+    52%  { -webkit-transform: translateY(0.75cqi); transform: translateY(0.75cqi); }
+    68%  { -webkit-transform: translateY(0.15cqi); transform: translateY(0.15cqi); }
+    86%  { -webkit-transform: translateY(0.8cqi); transform: translateY(0.8cqi); }
+    100% { -webkit-transform: translateY(0.2cqi); transform: translateY(0.2cqi); }
   }
   @keyframes akitoWalkSteps {
-    0%   { -webkit-transform: translate(-10cqi, 0); transform: translate(-10cqi, 0); }
-    18%  { -webkit-transform: translate(-6cqi, 1.4cqi); transform: translate(-6cqi, 1.4cqi); }
-    34%  { -webkit-transform: translate(-3cqi, 0.2cqi); transform: translate(-3cqi, 0.2cqi); }
-    52%  { -webkit-transform: translate(0.5cqi, 1.6cqi); transform: translate(0.5cqi, 1.6cqi); }
-    68%  { -webkit-transform: translate(3.5cqi, 0.4cqi); transform: translate(3.5cqi, 0.4cqi); }
-    86%  { -webkit-transform: translate(7cqi, 1.7cqi); transform: translate(7cqi, 1.7cqi); }
-    100% { -webkit-transform: translate(10cqi, 0.5cqi); transform: translate(10cqi, 0.5cqi); }
+    0%   { -webkit-transform: translateY(0); transform: translateY(0); }
+    18%  { -webkit-transform: translateY(0.65cqi); transform: translateY(0.65cqi); }
+    34%  { -webkit-transform: translateY(0.05cqi); transform: translateY(0.05cqi); }
+    52%  { -webkit-transform: translateY(0.75cqi); transform: translateY(0.75cqi); }
+    68%  { -webkit-transform: translateY(0.15cqi); transform: translateY(0.15cqi); }
+    86%  { -webkit-transform: translateY(0.8cqi); transform: translateY(0.8cqi); }
+    100% { -webkit-transform: translateY(0.2cqi); transform: translateY(0.2cqi); }
   }
   .char-slot[data-char="akito"].akito-walk-steps {
     -webkit-animation: akitoWalkSteps 2.1s ease-in-out both;
@@ -1736,7 +1736,8 @@ const SCENES = {
       { s: null, t: "", c: [["toya","default"]], solo: true, bg: "hallway", sfx: "thud3", fx: "toya_pace" },
       { s: "akito", t: "…토우야잖아.\n쟤 뭐하는거지?", c: [["akito","talk"]], bg: "hallway" },
       { s: null, t: "", c: [["toya","default"]], solo: true, bg: "hallway", sfx: "books_tumble" },
-      { s: "toya", t: "…무으…", c: [["toya","sweat"]], solo: true, bg: "hallway", emote: "spring_sweat" }
+      { s: "toya", t: "…무으…", c: [["toya","sweat"]], solo: true, bg: "hallway", emote: "spring_sweat" },
+      { s: "akito", t: "….", c: [["akito","default"]], solo: true, bg: "hallway" }
     ],
     choice: {
       prompt: "어디로 갈까?",
