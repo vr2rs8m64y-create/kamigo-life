@@ -1171,6 +1171,41 @@
   }
   /* === END FULL-SCREEN SOFT PINK TINT === */
 
+
+  /* === MODAL UX FIX (visible X button + reliable close on iOS) === */
+  .modal-close {
+    background: #ff8ab8 !important;
+    color: #fff !important;
+    border: 0.18cqi solid #fff !important;
+    width: 4.2cqi !important;
+    height: 4.2cqi !important;
+    font-size: 2.2cqi !important;
+    font-weight: 900 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 0.3cqi 0.8cqi rgba(255, 80, 150, 0.35) !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+  }
+  .modal-backdrop, .modal-wrap, #modal-log, #modal-aff, #modal-gallery, #modal-endings {
+    z-index: 1000 !important;
+  }
+  .modal-card {
+    background: #ffedf4 !important;
+    color: #4d2236 !important;
+    border: 0.26cqi solid #ff94be !important;
+    border-radius: 2cqi !important;
+  }
+  .log-entry {
+    color: #4d2236 !important;
+    border-bottom: 0.12cqi solid rgba(255, 138, 184, 0.35) !important;
+  }
+  .log-spk {
+    color: #d63c7c !important;
+    font-family: "JuaLocal", "Jua", sans-serif !important;
+  }
+
 </style>
 </head>
 <body>
@@ -2860,6 +2895,37 @@ setInterval(() => {
     }
   }
 }, 700);
+
+/* === RELIABLE MODAL CLOSE (click anywhere outside or X button or Escape) === */
+(function() {
+  const closeAllModals = () => {
+    document.querySelectorAll(".modal-backdrop.open, .modal.open, #modal-log.open, #modal-aff.open, #modal-endings.open, #modal-gallery.open").forEach(m => m.classList.remove("open"));
+  };
+  document.querySelectorAll("#modal-log, #modal-aff, #modal-endings, #modal-gallery, .modal-backdrop").forEach(m => {
+    m.addEventListener("click", (ev) => {
+      if (ev.target === m) {
+        ev.stopPropagation();
+        closeAllModals();
+      }
+    });
+    m.addEventListener("touchend", (ev) => {
+      if (ev.target === m) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        closeAllModals();
+      }
+    }, { passive: false });
+  });
+  document.querySelectorAll(".modal-close").forEach(btn => {
+    btn.onclick = (ev) => {
+      if (ev) ev.stopPropagation();
+      closeAllModals();
+    };
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") closeAllModals();
+  });
+})();
 </script>
 </body>
 </html>
