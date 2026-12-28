@@ -1061,6 +1061,22 @@
     transform-origin: center;
     animation: springPop 0.35s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
   }
+  @keyframes sweatPop {
+    0% { opacity: 0; transform: translate(-0.4cqi, -0.5cqi) scale(0.4); }
+    60% { opacity: 1; transform: translate(0.2cqi, 0.2cqi) scale(1.1); }
+    100% { opacity: 1; transform: translate(0, 0) scale(1); }
+  }
+  .char-emote-sweat-drops {
+    position: absolute;
+    top: 6%;
+    right: 11%;
+    width: 7.2cqi;
+    height: 7.2cqi;
+    z-index: 29;
+    pointer-events: none;
+    transform-origin: center;
+    animation: sweatPop 0.4s cubic-bezier(0.22, 1.35, 0.36, 1) 0.08s both;
+  }
 
 
   @keyframes charShakeTiny {
@@ -1424,7 +1440,7 @@ const CHAR_INFO = {
   ena:    { name: "에나",   color: "#b87c55", initial: "에", tag: "누나", emo: { default: "😒", happy: "😊", blush: "😳", angry: "💢" }, imgs: {} },
   minori: { name: "미노리", color: "#f5924f", initial: "미", tag: "후배/응원", emo: { default: "😊", happy: "🌟", blush: "😳", shy: "🥺" }, imgs: {} },
   airi:   { name: "아이리", color: "#eb6f9b", initial: "아", tag: "프로/선배", emo: { default: "😤", happy: "😄", blush: "😳", shy: "🫣" }, imgs: {} },
-  toya:   { name: "토우야", color: "#4d7cfe", initial: "토", tag: "TS · 단짝", emo: { default: "😌", happy: "☺️", blush: "😳", serious: "🧐" }, imgs: { default: "images/toya_standing_default.png" } },
+  toya:   { name: "토우야", color: "#4d7cfe", initial: "토", tag: "TS · 단짝", emo: { default: "😌", happy: "☺️", blush: "😳", serious: "🧐" }, imgs: { default: "images/toya_standing_default.png", sweat: "images/toya_standing_sweat.png" } },
   teacher:{ name: "선생님", color: "#5f7086", initial: "선", tag: "담임", emo: {}, imgs: {} },
   akito_an:{ name: "아키토, 안", color: "#c95b7a", initial: "둘", tag: "동시", emo: {}, imgs: {} },
   math_teacher:{ name: "수학 선생님", color: "#4f7784", initial: "수", tag: "수학", emo: {}, imgs: {} }
@@ -1636,7 +1652,7 @@ const SCENES = {
       { s: "akito", t: "뭐야, 쟤 뭐 하는 거야?", c: [["akito","talk"]], bg: "hallway" },
       { s: "akito", t: "토우야잖아. 혼자 뭐 하는 거지?", c: [["akito","talk"]], bg: "hallway" },
       { s: null, t: "", c: [["toya","default"]], solo: true, bg: "hallway", sfx: "books_tumble" },
-      { s: "toya", t: "우으으…", c: [["toya","default"]], solo: true, bg: "hallway", emote: "spring" }
+      { s: "toya", t: "무으….", c: [["toya","sweat"]], solo: true, bg: "hallway", emote: "spring_sweat" }
     ],
     choice: {
       prompt: "어디로 갈까?",
@@ -2783,7 +2799,7 @@ function renderChars(chars, speakerId, emote, noAutoAkito) {
     if (emote === "shake_tiny" && isActive) {
       slot.classList.add("char-shake-tiny");
     }
-    if ((emote === "spring_shake" || emote === "spring") && isActive) {
+    if ((emote === "spring_shake" || emote === "spring" || emote === "spring_sweat") && isActive) {
       if (emote === "spring_shake") slot.classList.add("char-shake-short");
       const sp = document.createElement("div");
       sp.className = "char-emote-spring";
@@ -2792,6 +2808,17 @@ function renderChars(chars, speakerId, emote, noAutoAkito) {
         <path d="M22 76 C 14 56, 36 36, 52 46 C 64 54, 48 70, 38 60 C 28 50, 48 24, 68 32 C 84 38, 72 64, 58 54 C 46 46, 62 18, 82 20" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
       </svg>`;
       slot.appendChild(sp);
+      if (emote === "spring_sweat") {
+        const sw = document.createElement("div");
+        sw.className = "char-emote-sweat-drops";
+        sw.innerHTML = `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 16 C 32 34, 18 46, 22 60 C 25 70, 36 74, 44 68 C 52 62, 52 46, 40 16 Z" fill="#63c5ff" stroke="#1f4f82" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M31 48 C 29 54, 31 60, 35 62" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+          <path d="M74 34 C 66 44, 58 54, 62 63 C 65 70, 74 71, 79 66 C 84 60, 82 48, 74 34 Z" fill="#8ad8ff" stroke="#1f4f82" stroke-width="3.8" stroke-linejoin="round"/>
+          <path d="M68 53 C 67 57, 68 60, 71 61" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+        </svg>`;
+        slot.appendChild(sw);
+      }
     }
     charLayer.appendChild(slot);
   });
