@@ -264,22 +264,29 @@
     overflow: hidden;
     padding-bottom: 0 !important;
   }
-  .char-slot img { max-height: none !important; }
-  .char-slot[data-char="akito"] {
-    height: 138% !important;
+  .char-slot {
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+  .char-slot img {
+    height: 100% !important;
+    width: auto !important;
+    max-width: none !important;
     max-height: none !important;
+    object-fit: contain !important;
+  }
+  .char-slot[data-char="akito"] {
+    height: 130% !important;
     position: relative;
-    top: 1.4cqi;
+    top: 1.5cqi;
   }
   .char-slot[data-char="an"] {
     height: 90% !important;
-    max-height: none !important;
     position: relative;
     top: 7.2cqi;
   }
   .char-slot[data-char="toya"] {
-    height: 142% !important;
-    max-height: none !important;
+    height: 134% !important;
     position: relative;
     top: 0.2cqi;
   }
