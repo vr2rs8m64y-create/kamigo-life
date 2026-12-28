@@ -1232,7 +1232,7 @@ const BG_IMAGES = {
 };
 
 const CHAR_INFO = {
-  akito:  { name: "아키토", color: "#ff7b3b", initial: "A", tag: "주인공", emo: { default: "😏", blush: "😳", sweat: "😅", happy: "😆" }, imgs: { default: "images/akito_standing_default.png" } },
+  akito:  { name: "아키토", color: "#ff7b3b", initial: "A", tag: "주인공", emo: { default: "😏", blush: "😳", sweat: "😅", happy: "😆" }, imgs: { default: "images/akito_standing_default.png", talk: "images/akito_standing_talk.png" } },
   an:     { name: "안",     color: "#0098d8", initial: "안", tag: "라이벌/파트너", emo: { default: "😄", happy: "✨", blush: "😳", angry: "😤" }, imgs: { default: "images/an_standing_default.png", curious: "images/an_standing_curious.png", happy: "images/an_standing_happy.png", panic: "images/an_standing_panic.png", shock_hw: "images/an_standing_shock_hw.png", fluster_hw: "images/an_standing_fluster_hw.png", smug_lucky: "images/an_standing_smug_lucky.png", doomed: "images/an_standing_doomed.png", panic_end: "images/an_standing_panic_end.png", betrayed: "images/an_standing_betrayed.png" } },
   ena:    { name: "에나",   color: "#b87c55", initial: "에", tag: "누나", emo: { default: "😒", happy: "😊", blush: "😳", angry: "💢" }, imgs: {} },
   minori: { name: "미노리", color: "#f5924f", initial: "미", tag: "후배/응원", emo: { default: "😊", happy: "🌟", blush: "😳", shy: "🥺" }, imgs: {} },
@@ -1319,7 +1319,7 @@ const SCENES = {
       { s: null, t: "", c: [], bg: "class", fade: true, sfx: "walk_end" },
       { s: "an", t: "아 아키토! 오늘있잖아~!", c: [["akito","dim"],["an","default"]], bg: "class" },
       { s: "an", t: "…응? 조금 피곤해보이는데? 괜찮아?", c: [["akito","dim"],["an","curious"]], bg: "class", emote: "q" },
-      { s: "akito", t: "괜찮아. 멀쩡해.", c: [["akito","default"],["an","curious"]], bg: "class" },
+      { s: "akito", t: "괜찮아. 멀쩡해.", c: [["akito","talk"],["an","curious"]], bg: "class" },
       { s: "an", t: "아 그래? 그래서말인데~", c: [["akito","dim"],["an","happy"]], bg: "class" },
       { s: null, t: "", c: [], bg: "class", sfx: "bell_morning" },
       { s: "an", t: "헉 선생님오신다…! 이따얘기해!", c: [["akito","dim"],["an","panic"]], bg: "class" },
