@@ -1368,7 +1368,7 @@ const BG_IMAGES = {
 };
 
 const CHAR_INFO = {
-  akito:  { name: "아키토", color: "#ff7b3b", initial: "A", tag: "주인공", emo: { default: "😏", blush: "😳", sweat: "😅", happy: "😆" }, imgs: { default: "images/akito_standing_default.png", talk: "images/akito_standing_talk.png", sweat: "images/akito_standing_sweat.png", panic_hw: "images/akito_standing_panic_hw.png", wtf_math: "images/akito_standing_wtf_math.png", wtf_math_sweat: "images/akito_standing_wtf_math_sweat.png", relief_sweat: "images/akito_standing_relief_sweat.png", smirk: "images/akito_standing_smirk.png", relief_smile: "images/akito_standing_relief_smile.png" } },
+  akito:  { name: "아키토", color: "#ff7b3b", initial: "A", tag: "주인공", emo: { default: "😏", blush: "😳", sweat: "😅", happy: "😆" }, imgs: { default: "images/akito_standing_default.png", talk: "images/akito_standing_talk.png", sweat: "images/akito_standing_sweat.png", panic_hw: "images/akito_standing_panic_hw.png", wtf_math: "images/akito_standing_wtf_math.png", wtf_math_sweat: "images/akito_standing_wtf_math_sweat.png", relief_sweat: "images/akito_standing_relief_sweat.png", smirk: "images/akito_standing_smirk.png", relief_smile: "images/akito_standing_relief_smile.png", hand_talk_calm: "images/akito_standing_hand_talk_calm.png" } },
   an:     { name: "안",     color: "#0098d8", initial: "안", tag: "라이벌/파트너", emo: { default: "😄", happy: "✨", blush: "😳", angry: "😤" }, imgs: { default: "images/an_standing_default.png", curious: "images/an_standing_curious.png", happy: "images/an_standing_happy.png", panic: "images/an_standing_panic.png", shock_hw: "images/an_standing_shock_hw.png", fluster_hw: "images/an_standing_fluster_hw.png", smug_lucky: "images/an_standing_smug_lucky.png", doomed: "images/an_standing_doomed.png", crying_waah: "images/an_standing_crying_waah.png", panic_end: "images/an_standing_panic_end.png", betrayed: "images/an_standing_betrayed.png" } },
   ena:    { name: "에나",   color: "#b87c55", initial: "에", tag: "누나", emo: { default: "😒", happy: "😊", blush: "😳", angry: "💢" }, imgs: {} },
   minori: { name: "미노리", color: "#f5924f", initial: "미", tag: "후배/응원", emo: { default: "😊", happy: "🌟", blush: "😳", shy: "🥺" }, imgs: {} },
@@ -1543,7 +1543,7 @@ const SCENES = {
       { s: "an", t: "엑?! 선생님..! 엘레베이터 고장난거 아시면서어..!", c: [["akito","wtf_math_sweat"],["an","panic"]], bg: "hallway" },
       { s: "math_teacher", t: "후후… 그러니까 부탁하는 거랍니다~", c: [], bg: "hallway" },
       { s: "an", t: "에에~?! 너무해요오~!!", c: [["akito","wtf_math_sweat"],["an","betrayed"]], bg: "hallway" },
-      { s: "akito", t: "어이 안, 그냥 빨리 가자. 쉬는시간 끝날라.", c: [["akito","wtf_math"],["an","betrayed"]], bg: "hallway" },
+      { s: "akito", t: "어이 안, 그냥 빨리 가자. 쉬는시간 끝날라.", c: [["akito","hand_talk_calm"],["an","betrayed"]], bg: "hallway" },
       { s: "an", t: "아아-, 네에네에~", c: [["akito","default"],["an","doomed"]], bg: "hallway" },
       { s: "math_teacher", t: "ㅎㅎ", c: [], bg: "hallway" },
       { s: null, t: "", c: [], bg: "hallway", sfx: "stairs_heavy" },
