@@ -2956,7 +2956,25 @@ function typeText(text) {
   }, 22);
 }
 
+let _sfxAdvanceTimer = null;
+function clearSfxAdvanceTimer() {
+  if (_sfxAdvanceTimer) {
+    clearTimeout(_sfxAdvanceTimer);
+    _sfxAdvanceTimer = null;
+  }
+}
+function scheduleSfxAdvance(ms) {
+  clearSfxAdvanceTimer();
+  const targetIdx = state.lineIdx;
+  _sfxAdvanceTimer = setTimeout(() => {
+    _sfxAdvanceTimer = null;
+    if (state.lineIdx !== targetIdx) return;
+    state.lineIdx++;
+    renderCurrentLine();
+  }, ms);
+}
 function renderCurrentLine() {
+  clearSfxAdvanceTimer();
   document.getElementById("fx-layer").style.display = "block";
   const scene = SCENES[state.sceneId];
   if (!scene) return;
@@ -3080,17 +3098,17 @@ function renderCurrentLine() {
     if (line.sfx === "grab") playGrabSFX();
     if (line.sfx === "heavy_give") playHeavyGiveSFX();
     if (line.sfx === "grab") {
-      setTimeout(() => { state.lineIdx++; renderCurrentLine(); }, 1650);
+      scheduleSfxAdvance(1650);
     }
     if (line.sfx === "shove") {
       stopRomanticBGM(false);
       playShoveSFX();
       setTimeout(playHeartbeatSFX, 180);
-      setTimeout(() => { state.lineIdx++; renderCurrentLine(); }, 950);
+      scheduleSfxAdvance(950);
     }
     if (line.sfx === "run_away") {
       playRunAwaySFX();
-      setTimeout(() => { state.lineIdx++; renderCurrentLine(); }, 820);
+      scheduleSfxAdvance(820);
     }
     if (line.sfx === "bell" || line.sfx === "bell_end") playSchoolBellSFX("end");
     if (line.sfx === "bell_morning") playSchoolBellSFX("morning");
