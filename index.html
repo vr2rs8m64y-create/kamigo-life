@@ -3163,24 +3163,35 @@ setInterval(() => {
 (function() {
   try {
     const _jp = new URLSearchParams(window.location.search).get("scene");
+    if (!_jp) return;
+    const hideOverlays = () => {
+      const ts = document.getElementById("title-screen");
+      const nt = document.getElementById("intro-notice-screen");
+      if (ts) { ts.style.display = "none"; ts.classList.add("hidden"); }
+      if (nt) { nt.style.display = "none"; nt.classList.add("hidden"); }
+    };
     if (_jp === "choice" && typeof SCENES !== "undefined" && SCENES.intro) {
-      const ts = document.getElementById("title-screen");
-      const nt = document.getElementById("notice-screen");
-      if (ts) ts.style.display = "none";
-      if (nt) nt.style.display = "none";
+      hideOverlays();
       state.sceneId = "intro";
-      state.lineIdx = SCENES.intro.lines.length - 1;
+      state.lineIdx = SCENES.intro.lines.length;
       if (typeof renderCurrentLine === "function") renderCurrentLine();
-    } else if (_jp && typeof SCENES !== "undefined" && SCENES[_jp]) {
-      const ts = document.getElementById("title-screen");
-      const nt = document.getElementById("notice-screen");
-      if (ts) ts.style.display = "none";
-      if (nt) nt.style.display = "none";
+      if (typeof showChoices === "function" && SCENES.intro.choice) {
+        const last = SCENES.intro.lines[SCENES.intro.lines.length - 1];
+        if (last) {
+          setBackground(last.bg || "class", false);
+          renderChars(last.c || [], last.s || null, last.emote || null);
+        }
+        dayBadge.textContent = SCENES.intro.day || "";
+        hud.style.display = "flex";
+        showChoices(SCENES.intro.choice.prompt, SCENES.intro.choice.options);
+      }
+    } else if (typeof SCENES !== "undefined" && SCENES[_jp]) {
+      hideOverlays();
       state.sceneId = _jp;
       state.lineIdx = 0;
       if (typeof renderCurrentLine === "function") renderCurrentLine();
     }
-  } catch (e) {}
+  } catch (e) { console.error("jump err", e); }
 })();
 </script>
 </body>
