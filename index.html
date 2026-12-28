@@ -1255,14 +1255,40 @@
   #stage.pink-deep::after {
     background: radial-gradient(circle at 50% 42%, rgba(255, 175, 215, 0.18), rgba(255, 110, 175, 0.36)) !important;
   }
+  #bg-layer,
+  #bg-layer-prev,
+  #char-layer {
+    transition: filter 2s ease-in-out, transform 0.75s cubic-bezier(.22,.85,.32,1);
+  }
   #stage.flashback #bg-layer,
   #stage.flashback #bg-layer-prev,
   #stage.flashback #char-layer {
-    filter: grayscale(0.85) brightness(1.06) contrast(0.92);
-    transition: filter 0.45s ease;
+    filter: grayscale(0.88) brightness(1.06) contrast(0.92);
+  }
+  @keyframes fbHaze {
+    0% { filter: blur(0px) grayscale(var(--fb-g0, 0)); }
+    40% { filter: blur(3.5px) brightness(1.08) grayscale(0.45); }
+    100% { filter: blur(0px) grayscale(var(--fb-g1, 0.88)); }
+  }
+  #stage.fb-enter #bg-layer,
+  #stage.fb-enter #bg-layer-prev,
+  #stage.fb-enter #char-layer {
+    --fb-g0: 0;
+    --fb-g1: 0.88;
+    animation: fbHaze 2s ease-in-out both;
+  }
+  #stage.fb-exit #bg-layer,
+  #stage.fb-exit #bg-layer-prev,
+  #stage.fb-exit #char-layer {
+    --fb-g0: 0.88;
+    --fb-g1: 0;
+    animation: fbHaze 2s ease-in-out both;
+  }
+  #stage::before {
+    transition: background 2s ease-in-out, opacity 2s ease-in-out;
   }
   #stage.flashback::before {
-    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.10) 40%, rgba(215,215,220,0.30) 100%) !important;
+    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.12) 38%, rgba(215,215,220,0.34) 100%) !important;
   }
   #char-layer {
     transform-origin: center 42%;
@@ -2888,7 +2914,18 @@ function renderCurrentLine() {
     }
   });
   if (stageElFx) {
-    if (scene.flashback || line.fx === "flashback") stageElFx.classList.add("flashback");
+    const _wantFb = !!(scene.flashback || line.fx === "flashback");
+    const _hadFb = stageElFx.classList.contains("flashback");
+    if (_wantFb !== _hadFb) {
+      stageElFx.classList.remove("fb-enter", "fb-exit");
+      void stageElFx.offsetWidth;
+      stageElFx.classList.add(_wantFb ? "fb-enter" : "fb-exit");
+      clearTimeout(window.__fbTimer);
+      window.__fbTimer = setTimeout(() => {
+        stageElFx.classList.remove("fb-enter", "fb-exit");
+      }, 2050);
+    }
+    if (_wantFb) stageElFx.classList.add("flashback");
     else stageElFx.classList.remove("flashback");
     if (line.fx === "akito_closer_pink") {
       stageElFx.classList.add("pink-deep");
