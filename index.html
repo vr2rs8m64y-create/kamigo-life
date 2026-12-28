@@ -706,15 +706,6 @@
     object-fit: contain;
     display: block;
   }
-  /* 타이틀 스티커들 살랑살랑 둥실거림 */
-  @keyframes titleBob {
-    0% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-0.9cqi) rotate(1.2deg); }
-    100% { transform: translateY(0) rotate(0deg); }
-  }
-  .title-an-wrap img { animation: titleBob 2.6s ease-in-out infinite; }
-  .title-toya-wrap img { animation: titleBob 3s ease-in-out -0.9s infinite; }
-  .title-ena-wrap img { animation: titleBob 2.8s ease-in-out -1.5s infinite; }
   /* 제목 위 중앙 큰 시작하기 버튼 */
   .title-start-center {
     position: absolute;
@@ -1318,7 +1309,7 @@
     <div id="title-screen">
       <div class="title-top-left">
         <button class="mini-t-btn sub" id="btn-continue" style="display:none;">이어하기</button>
-        <button class="mini-t-btn sub" id="btn-gallery">도감 (<span id="end-count">0</span>/7)</button>
+        <button class="mini-t-btn sub" id="btn-gallery">도감 (<span id="end-count">0</span>/5)</button>
         <button class="mini-t-btn sub" id="btn-bgm-title">♪ BGM ON</button>
       </div>
 
@@ -1373,7 +1364,7 @@
     <div class="modal-backdrop" id="modal-gallery">
       <div class="modal-card">
         <div class="modal-head">
-          <div class="modal-title">엔딩 도감 (<span id="modal-end-count">0</span>/7)</div>
+          <div class="modal-title">엔딩 도감 (<span id="modal-end-count">0</span>/5)</div>
           <button class="modal-close" data-close="modal-gallery">✕</button>
         </div>
         <div class="modal-body">
@@ -3179,7 +3170,7 @@ document.getElementById("btn-continue").onclick = () => {
 document.getElementById("btn-gallery").onclick = () => { beep(520, 0.05); openGallery(); };
 document.getElementById("btn-end-gallery").onclick = () => { beep(520, 0.05); openGallery(); };
 document.getElementById("btn-end-title").onclick = () => { beep(480, 0.05); openTitle(); };
-document.getElementById("btn-aff").onclick = () => { beep(520, 0.05); openAff(); };
+const _btnAff = document.getElementById("btn-aff"); if (_btnAff) _btnAff.onclick = () => { beep(520, 0.05); openAff(); };
 document.getElementById("btn-log").onclick = () => { beep(520, 0.05); openLog(); };
 document.getElementById("btn-home").onclick = () => { beep(460, 0.05); openTitle(); };
 
