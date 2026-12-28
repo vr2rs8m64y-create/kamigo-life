@@ -3097,18 +3097,14 @@ function renderCurrentLine() {
     if (line.sfx === "crash") { playCrashSFX(); }
     if (line.sfx === "grab") playGrabSFX();
     if (line.sfx === "heavy_give") playHeavyGiveSFX();
-    if (line.sfx === "grab") {
-      scheduleSfxAdvance(1650);
-    }
+
     if (line.sfx === "shove") {
       stopRomanticBGM(false);
       playShoveSFX();
       setTimeout(playHeartbeatSFX, 180);
-      scheduleSfxAdvance(950);
     }
     if (line.sfx === "run_away") {
       playRunAwaySFX();
-      scheduleSfxAdvance(820);
     }
     if (line.sfx === "bell" || line.sfx === "bell_end") playSchoolBellSFX("end");
     if (line.sfx === "bell_morning") playSchoolBellSFX("morning");
@@ -3133,7 +3129,7 @@ function renderCurrentLine() {
     const waitMap = {
       bell: 4500, bell_end: 4500, bell_morning: 3800, bell_start: 4200, bell_closing: 4500,
       stairs: 2300, stairs_down: 2000, stairs_heavy: 2800, crash: 2200, heavy_give: 900, walk_end: 1500, bag: 1100, write: 1200, door: 850,
-      stand: 900, chalk_time: 2300, smile_pause: 1600, walk_steps: 2100, thud3: 3600, books_tumble: 1900
+      stand: 900, chalk_time: 2300, smile_pause: 1600, walk_steps: 2100, thud3: 3600, books_tumble: 1900, grab: 1650, shove: 950, run_away: 820
     };
     const waitMs = line.banner ? 3000 : (waitMap[line.sfx] || 1200);
     window.__sfxNextTimer = setTimeout(() => {
