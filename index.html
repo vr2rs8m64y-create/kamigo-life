@@ -1511,7 +1511,7 @@ const BG_IMAGES = {
 
 const CHAR_INFO = {
   akito:  { name: "아키토", color: "#ff7b3b", initial: "A", tag: "주인공", emo: { default: "😏", blush: "😳", sweat: "😅", happy: "😆" }, imgs: { default: "images/akito_standing_default.png", talk: "images/akito_standing_talk.png", sweat: "images/akito_standing_sweat.png", panic_hw: "images/akito_standing_panic_hw.png", wtf_math: "images/akito_standing_wtf_math.png", wtf_math_sweat: "images/akito_standing_wtf_math_sweat.png", relief_sweat: "images/akito_standing_relief_sweat.png", smirk: "images/akito_standing_smirk.png", relief_smile: "images/akito_standing_relief_smile.png", hand_talk_calm: "images/akito_standing_hand_talk_calm.png", panic_talk: "images/akito_standing_panic_talk.png" } },
-  an:     { name: "안",     color: "#0098d8", initial: "안", tag: "라이벌/파트너", emo: { default: "😄", happy: "✨", blush: "😳", angry: "😤" }, imgs: { default: "images/an_standing_default.png", curious: "images/an_standing_curious.png", happy: "images/an_standing_happy.png", panic: "images/an_standing_panic.png", shock_hw: "images/an_standing_shock_hw.png", fluster_hw: "images/an_standing_fluster_hw.png", smug_lucky: "images/an_standing_smug_lucky.png", doomed: "images/an_standing_doomed.png", crying_waah: "images/an_standing_crying_waah.png", blush_fluster: "images/an_standing_blush_fluster.png", panic_end: "images/an_standing_panic_end.png", betrayed: "images/an_standing_betrayed.png" } },
+  an:     { name: "안",     color: "#0098d8", initial: "안", tag: "라이벌/파트너", emo: { default: "😄", happy: "✨", blush: "😳", angry: "😤" }, imgs: { default: "images/an_standing_default.png", curious: "images/an_standing_curious.png", happy: "images/an_standing_happy.png", panic: "images/an_standing_panic.png", shock_hw: "images/an_standing_shock_hw.png", fluster_hw: "images/an_standing_fluster_hw.png", smug_lucky: "images/an_standing_smug_lucky.png", doomed: "images/an_standing_doomed.png", crying_waah: "images/an_standing_crying_waah.png", blush_fluster: "images/an_standing_blush_fluster.png", panic_end: "images/an_standing_panic_end.png", betrayed: "images/an_standing_betrayed.png" , effort_sweat: "images/an_standing_effort_sweat.png" } },
   ena:    { name: "에나",   color: "#b87c55", initial: "에", tag: "누나", emo: { default: "😒", happy: "😊", blush: "😳", angry: "💢" }, imgs: {} },
   minori: { name: "미노리", color: "#f5924f", initial: "미", tag: "후배/응원", emo: { default: "😊", happy: "🌟", blush: "😳", shy: "🥺" }, imgs: {} },
   airi:   { name: "아이리", color: "#eb6f9b", initial: "아", tag: "프로/선배", emo: { default: "😤", happy: "😄", blush: "😳", shy: "🫣" }, imgs: {} },
@@ -1674,7 +1674,7 @@ const SCENES = {
       { s: "math_teacher", t: "ㅎㅎ", c: [], bg: "hallway" },
       { s: null, t: "", c: [], bg: "hallway", sfx: "stairs_heavy" },
       { s: "an", t: "우아아~무거워어~! 이 박스들 대체 뭐람~?!!", c: [["akito","panic_hw"],["an","panic"]], bg: "hallway" },
-      { s: "an", t: "낑..낑..", c: [["an","panic"]], solo: true, bg: "hallway" },
+      { s: "an", t: "낑..낑..", c: [["an","effort_sweat"]], solo: true, bg: "hallway", emote: "sweat_shake_tiny" },
       { s: "an", t: "어라…발 밑이…", c: [["an","panic"]], solo: true, bg: "hallway", emote: "q" },
       { s: "an", t: "꺅..!!", c: [["an","shock_hw"]], solo: true, bg: "hallway", emote: "bang" },
       { s: null, t: "", c: [], bg: "hallway", sfx: "crash", fx: "shake" },
@@ -2883,8 +2883,19 @@ function renderChars(chars, speakerId, emote, noAutoAkito) {
       a.textContent = "💢";
       slot.appendChild(a);
     }
-    if (emote === "shake_tiny" && isActive) {
+    if ((emote === "shake_tiny" || emote === "sweat_shake_tiny") && isActive) {
       slot.classList.add("char-shake-tiny");
+    }
+    if (emote === "sweat_shake_tiny" && isActive) {
+      const sw = document.createElement("div");
+      sw.className = "char-emote-sweat-drops";
+      sw.innerHTML = `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 16 C 32 34, 18 46, 22 60 C 25 70, 36 74, 44 68 C 52 62, 52 46, 40 16 Z" fill="#63c5ff" stroke="#1f4f82" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M31 48 C 29 54, 31 60, 35 62" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+        <path d="M74 34 C 66 44, 58 54, 62 63 C 65 70, 74 71, 79 66 C 84 60, 82 48, 74 34 Z" fill="#8ad8ff" stroke="#1f4f82" stroke-width="3.8" stroke-linejoin="round"/>
+        <path d="M68 53 C 67 57, 68 60, 71 61" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+      </svg>`;
+      slot.appendChild(sw);
     }
     if ((emote === "spring_shake" || emote === "spring" || emote === "spring_sweat") && isActive) {
       if (emote === "spring_shake") slot.classList.add("char-shake-short");
