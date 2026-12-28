@@ -1237,7 +1237,7 @@
     100% { opacity: 0; }
   }
   #blink-overlay.do-blink {
-    animation: eyeBlinkTwice 1.5s ease-in-out both;
+    animation: eyeBlinkTwice 1.65s ease-in-out both;
   }
   #stage::before, #stage::after {
     transition: background 1.8s ease, opacity 1.8s ease;
@@ -2407,6 +2407,50 @@ function playStairsHeavySFX() {
   } catch (e) {}
 }
 
+
+let romanticBgmTimer = null;
+function startRomanticBGM() {
+  if (romanticBgmTimer) return;
+  try {
+    const ctx = getAudioCtx();
+    // Dreamy Fmaj7 -> Em7 -> Dm7 -> Cmaj7 progression (soft music-box/electric piano feel)
+    const chords = [
+      [349.23, 440.00, 523.25, 659.25],
+      [329.63, 392.00, 493.88, 587.33],
+      [293.66, 349.23, 440.00, 523.25],
+      [261.63, 329.63, 392.00, 493.88]
+    ];
+    let step = 0;
+    const playNote = () => {
+      try {
+        if (typeof state !== "undefined" && state.muted) return;
+        const c = getAudioCtx();
+        const now = c.currentTime;
+        const chord = chords[Math.floor(step / 4) % chords.length];
+        const freq = chord[step % 4];
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.055, now + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+        osc.connect(g); g.connect(c.destination);
+        osc.start(now); osc.stop(now + 1.5);
+        step++;
+      } catch (e) {}
+    };
+    playNote();
+    romanticBgmTimer = setInterval(playNote, 520);
+  } catch (e) {}
+}
+function stopRomanticBGM() {
+  if (romanticBgmTimer) {
+    clearInterval(romanticBgmTimer);
+    romanticBgmTimer = null;
+  }
+}
+
 function playGrabSFX() {
   try {
     const ctx = getAudioCtx();
@@ -2618,11 +2662,14 @@ function renderCurrentLine() {
       stageElFx.classList.add("pink-deep");
     } else {
       stageElFx.classList.remove("pink-deep");
+      if (!["shake","akito_close","akito_closer_blink","akito_closer_pink"].includes(line.fx)) {
+        stopRomanticBGM();
+      }
     }
   }
   if (blinkElFx) {
     blinkElFx.classList.remove("do-blink");
-    if (line.fx === "akito_closer_blink") {
+    if (line.fx === "akito_closer_blink" || line.fx === "akito_closer_pink") {
       void blinkElFx.offsetWidth;
       blinkElFx.classList.add("do-blink");
     }
@@ -2648,7 +2695,7 @@ function renderCurrentLine() {
     if (line.sfx === "stairs") playStairsSFX();
     if (line.sfx === "stairs_down") playStairsDownSFX();
     if (line.sfx === "stairs_heavy") playStairsHeavySFX();
-    if (line.sfx === "crash") playCrashSFX();
+    if (line.sfx === "crash") { playCrashSFX(); setTimeout(startRomanticBGM, 650); }
     if (line.sfx === "grab") playGrabSFX();
     if (line.sfx === "heavy_give") playHeavyGiveSFX();
     if (line.sfx === "grab") {
