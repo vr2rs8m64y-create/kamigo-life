@@ -261,12 +261,15 @@
 
   #char-layer {
     align-items: flex-start;
+    justify-content: space-evenly;
+    gap: 0 !important;
     overflow: hidden;
-    padding-bottom: 0 !important;
+    padding: 0 3cqi !important;
   }
   .char-slot {
     max-width: none !important;
     min-width: 0 !important;
+    flex: 0 0 auto !important;
   }
   .char-slot img {
     height: 100% !important;
@@ -274,19 +277,23 @@
     max-width: none !important;
     max-height: none !important;
     object-fit: contain !important;
+    display: block;
   }
+  /* 아키토: 노란 선 기준 시원하고 듬직하게 (머리 top ~2.5%, 몸통 138%!) */
   .char-slot[data-char="akito"] {
-    height: 130% !important;
+    height: 138% !important;
     position: relative;
-    top: 1.5cqi;
+    top: 1.2cqi;
   }
+  /* 안: 노란 선 기준 아담하고 귀엽게 (머리 top ~19%, 몸통 96%!) */
   .char-slot[data-char="an"] {
-    height: 90% !important;
+    height: 96% !important;
     position: relative;
-    top: 7.2cqi;
+    top: 10.6cqi;
   }
+  /* 토우야(TS): 아키토보다 살짝 더 크게 (142%, top ~0.5%!) */
   .char-slot[data-char="toya"] {
-    height: 134% !important;
+    height: 142% !important;
     position: relative;
     top: 0.2cqi;
   }
