@@ -1621,7 +1621,7 @@ const SCENES = {
       { s: "akito", t: "….", c: [["akito","sweat"]], bg: "hallway", fx: "after_run" },
       { s: "akito", t: "안녀석…! 박스를 다 두고…!", c: [["akito","wtf_math"]], bg: "hallway", fx: "after_run", emote: "angry" },
       { s: null, t: "", c: [], bg: "class", fade: true, sfx: "bell_closing", banner: "그렇게 오전 수업이 다 지나가고, 점심시간." },
-      { s: "akito", t: "아, 맞다. 안 녀석이 아까 할 말이 있다고 했었는데.", c: [["akito","talk"]], bg: "class" }
+      { s: "akito", t: "아 맞다 아까…", c: [["akito","talk"]], bg: "class" }
     ],
     next: "d1_lunch_fb"
   },
@@ -1633,13 +1633,19 @@ const SCENES = {
     day: "DAY 1 · 아침 (회상)",
     flashback: true,
     lines: [
-      { s: "an", t: "아 아키토! 오늘있잖아~!", c: [["akito","dim"],["an","default"]], bg: "class", fade: true },
-      { s: "an", t: "…응? 조금 피곤해보이는데? 괜찮아?", c: [["akito","dim"],["an","curious"]], bg: "class", emote: "q" },
-      { s: "akito", t: "괜찮아. 멀쩡해.", c: [["akito","talk"],["an","curious"]], bg: "class" },
-      { s: "an", t: "아 그래? 그래서말인데~", c: [["akito","dim"],["an","happy"]], bg: "class" },
+      { s: "an", t: "아 그래? 그래서말인데~", c: [["akito","dim"],["an","happy"]], bg: "class", fade: true },
       { s: null, t: "", c: [], bg: "class", sfx: "bell_morning" },
-      { s: "an", t: "헉 선생님오신다…! 이따얘기해!", c: [["akito","dim"],["an","panic"]], bg: "class" },
-      { s: "akito", t: "아.. 어,어 그래.", c: [["akito","sweat"],["an","panic"]], bg: "class" }
+      { s: "an", t: "헉 선생님오신다…! 이따얘기해!", c: [["akito","dim"],["an","panic"]], bg: "class" }
+    ],
+    next: "d1_lunch_after_fb"
+  },
+
+  d1_lunch_after_fb: {
+    bg: "class",
+    day: "DAY 1 · 점심시간",
+    flashback: false,
+    lines: [
+      { s: "akito", t: "….가봐야겠네.", c: [["akito","talk"]], bg: "class", fade: true }
     ],
     next: "d1_lunch_hall"
   },
@@ -1691,7 +1697,7 @@ const SCENES = {
       { s: null, t: "", c: [], bg: "class", sfx: "door" },
       { s: "akito", t: "…후우. 다행이다, 안 들켰네.", c: [["akito","relief_sweat"]], bg: "class" },
       { s: null, t: "", c: [], bg: "class", fade: true, sfx: "bell_closing", banner: "그렇게 오전 수업이 다 지나가고, 점심시간." },
-      { s: "akito", t: "아, 맞다. 안 녀석이 아까 할 말이 있다고 했었는데.", c: [["akito","talk"]], bg: "class" }
+      { s: "akito", t: "아 맞다 아까…", c: [["akito","talk"]], bg: "class" }
     ],
     next: "d1_lunch_fb"
   },
