@@ -1333,7 +1333,7 @@ const BG_IMAGES = {
 };
 
 const CHAR_INFO = {
-  akito:  { name: "아키토", color: "#ff7b3b", initial: "A", tag: "주인공", emo: { default: "😏", blush: "😳", sweat: "😅", happy: "😆" }, imgs: { default: "images/akito_standing_default.png", talk: "images/akito_standing_talk.png", sweat: "images/akito_standing_sweat.png", panic_hw: "images/akito_standing_panic_hw.png", wtf_math: "images/akito_standing_wtf_math.png", wtf_math_sweat: "images/akito_standing_wtf_math_sweat.png" } },
+  akito:  { name: "아키토", color: "#ff7b3b", initial: "A", tag: "주인공", emo: { default: "😏", blush: "😳", sweat: "😅", happy: "😆" }, imgs: { default: "images/akito_standing_default.png", talk: "images/akito_standing_talk.png", sweat: "images/akito_standing_sweat.png", panic_hw: "images/akito_standing_panic_hw.png", wtf_math: "images/akito_standing_wtf_math.png", wtf_math_sweat: "images/akito_standing_wtf_math_sweat.png", relief_sweat: "images/akito_standing_relief_sweat.png" } },
   an:     { name: "안",     color: "#0098d8", initial: "안", tag: "라이벌/파트너", emo: { default: "😄", happy: "✨", blush: "😳", angry: "😤" }, imgs: { default: "images/an_standing_default.png", curious: "images/an_standing_curious.png", happy: "images/an_standing_happy.png", panic: "images/an_standing_panic.png", shock_hw: "images/an_standing_shock_hw.png", fluster_hw: "images/an_standing_fluster_hw.png", smug_lucky: "images/an_standing_smug_lucky.png", doomed: "images/an_standing_doomed.png", panic_end: "images/an_standing_panic_end.png", betrayed: "images/an_standing_betrayed.png" } },
   ena:    { name: "에나",   color: "#b87c55", initial: "에", tag: "누나", emo: { default: "😒", happy: "😊", blush: "😳", angry: "💢" }, imgs: {} },
   minori: { name: "미노리", color: "#f5924f", initial: "미", tag: "후배/응원", emo: { default: "😊", happy: "🌟", blush: "😳", shy: "🥺" }, imgs: {} },
@@ -1449,9 +1449,9 @@ const SCENES = {
       { s: "akito", t: "윽…망했다…", c: [["akito","wtf_math_sweat"],["an","doomed"]], bg: "class" },
       { s: "an", t: "망,망했다아….!!", c: [["akito","default"],["an","doomed"]], bg: "class" },
       { s: "math_teacher", t: "자아~ 그럼 수업 시작하겠습니다아~", c: [], bg: "class" },
-      { s: "akito", t: "'…숙제검사는…'", c: [["akito","default"],["an","doomed"]], bg: "class" },
+      { s: "akito", t: "'…숙제검사는…'", c: [["akito","wtf_math_sweat"],["an","doomed"]], bg: "class" },
       { s: "an", t: "'까,까먹으셨나보다…!!'", c: [["akito","default"],["an","fluster_hw"]], bg: "class" },
-      { s: "akito", t: "'하…살았다. 운이 좋았어.'", c: [["akito","default"],["an","smug_lucky"]], bg: "class" },
+      { s: "akito", t: "'하…살았다. 운이 좋았어.'", c: [["akito","relief_sweat"],["an","smug_lucky"]], bg: "class" },
       { s: "an", t: "'럭키~~♪'", c: [["akito","default"],["an","smug_lucky"]], bg: "class", emote: "wiggle" },
       { s: null, t: "", c: [["akito","default"],["an","smug_lucky"]], bg: "class", sfx: "smile_pause" },
       { s: null, t: "", c: [], bg: "class", sfx: "chalk_time" },
