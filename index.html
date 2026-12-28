@@ -1258,6 +1258,14 @@
   }
 
 </style>
+
+<link rel="preload" as="image" fetchpriority="high" href="images/title_akito_transparent.png">
+<link rel="preload" as="image" fetchpriority="high" href="images/an_chibi_1.png">
+<link rel="preload" as="image" fetchpriority="high" href="images/ena_chibi_1.png">
+<link rel="preload" as="image" fetchpriority="high" href="images/minori_chibi_1.png">
+<link rel="preload" as="image" fetchpriority="high" href="images/airi_chibi_1.png">
+<link rel="preload" as="image" fetchpriority="high" href="images/toya_chibi_1.png">
+<link rel="preload" as="image" fetchpriority="high" href="images/intro_notice.jpg">
 </head>
 <body>
 <button id="rotate-tip" type="button">↻ 가로로 크게 보기</button>
@@ -2990,7 +2998,8 @@ function preloadAllAssets() {
   Object.values(BG_IMAGES).forEach((url) => {
     if (!url) return;
     const im = new Image();
-    im.decoding = "sync";
+    im.fetchPriority = "low";
+    im.decoding = "async";
     im.src = url;
     __imgCache.push(im);
   });
@@ -3005,7 +3014,11 @@ function preloadAllAssets() {
     });
   });
 }
-preloadAllAssets();
+if (document.readyState === "complete") {
+  setTimeout(preloadAllAssets, 600);
+} else {
+  window.addEventListener("load", () => setTimeout(preloadAllAssets, 600), { once: true });
+}
 
 /* 타이틀 왼쪽 위 안쨩이 두 표정 번갈아 전환 (위치 고정) */
 let chibiToggle = false;
