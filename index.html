@@ -1221,6 +1221,20 @@
   .char-slot[data-char="an"].an-run-right {
     animation: anRunOutRight 0.55s cubic-bezier(.45,.02,.8,.3) forwards;
   }
+  @keyframes toyaPace {
+    0%   { transform: translate(-24cqi, 0); }
+    16%  { transform: translate(-14cqi, -1.2cqi); }
+    34%  { transform: translate(18cqi, 0); }
+    42%  { transform: translate(20cqi, -0.2cqi); }
+    50%  { transform: translate(20cqi, 0); }
+    66%  { transform: translate(-8cqi, -1.2cqi); }
+    84%  { transform: translate(-24cqi, 0); }
+    92%  { transform: translate(-24cqi, -0.4cqi); }
+    100% { transform: translate(-22cqi, 0); }
+  }
+  .char-slot[data-char="toya"].toya-pace {
+    animation: toyaPace 3.4s ease-in-out forwards;
+  }
 
   /* === RESCUE SCENE CINEMATIC FX === */
   @keyframes stageBigShake {
@@ -1654,11 +1668,39 @@ const SCENES = {
       { s: "akito", t: "….", c: [["akito","sweat"]], bg: "hallway", fx: "after_run" },
       { s: "akito", t: "안녀석…! 박스를 다 두고…!", c: [["akito","wtf_math"]], bg: "hallway", fx: "after_run", emote: "angry" },
       { s: null, t: "", c: [], bg: "class", fade: true, sfx: "bell_closing", banner: "그렇게 오전 수업이 다 지나가고, 점심시간." },
-      { s: "akito", t: "아, 맞다. 안 녀석이 아까 할 말이 있다고 했었는데.", c: [["akito","talk"]], bg: "class" },
-      { s: "an", t: "아 아키토! 오늘있잖아~!", c: [["akito","dim"],["an","default"]], bg: "class", fx: "flashback" },
-      { s: "an", t: "아 그래? 그래서말인데~", c: [["akito","dim"],["an","happy"]], bg: "class", fx: "flashback" },
-      { s: "an", t: "헉 선생님오신다…! 이따얘기해!", c: [["akito","dim"],["an","panic"]], bg: "class", fx: "flashback" },
-      { s: "akito", t: "아.. 어,어 그래.", c: [["akito","sweat"],["an","panic"]], bg: "class", fx: "flashback" }
+      { s: "akito", t: "아, 맞다. 안 녀석이 아까 할 말이 있다고 했었는데.", c: [["akito","talk"]], bg: "class" }
+    ],
+    next: "d1_lunch_fb"
+  },
+
+  // ---------- 점심시간: 과거 회상 → 복도에서 토우야 발견 ----------
+
+  d1_lunch_fb: {
+    bg: "class",
+    day: "DAY 1 · 아침 (회상)",
+    flashback: true,
+    lines: [
+      { s: "an", t: "아 아키토! 오늘있잖아~!", c: [["akito","dim"],["an","default"]], bg: "class", fade: true },
+      { s: "an", t: "…응? 조금 피곤해보이는데? 괜찮아?", c: [["akito","dim"],["an","curious"]], bg: "class", emote: "q" },
+      { s: "akito", t: "괜찮아. 멀쩡해.", c: [["akito","talk"],["an","curious"]], bg: "class" },
+      { s: "an", t: "아 그래? 그래서말인데~", c: [["akito","dim"],["an","happy"]], bg: "class" },
+      { s: null, t: "", c: [], bg: "class", sfx: "bell_morning" },
+      { s: "an", t: "헉 선생님오신다…! 이따얘기해!", c: [["akito","dim"],["an","panic"]], bg: "class" },
+      { s: "akito", t: "아.. 어,어 그래.", c: [["akito","sweat"],["an","panic"]], bg: "class" }
+    ],
+    next: "d1_lunch_hall"
+  },
+
+  d1_lunch_hall: {
+    bg: "hallway",
+    day: "DAY 1 · 점심시간",
+    lines: [
+      { s: null, t: "", c: [], bg: "hallway", fade: true, sfx: "walk_steps" },
+      { s: null, t: "", c: [["toya","default"]], solo: true, bg: "hallway", sfx: "thud3", fx: "toya_pace" },
+      { s: "akito", t: "뭐야, 쟤 뭐 하는 거야?", c: [["akito","talk"]], bg: "hallway" },
+      { s: "akito", t: "토우야잖아. 혼자 뭐 하는 거지?", c: [["akito","talk"]], bg: "hallway" },
+      { s: null, t: "", c: [["toya","default"]], solo: true, bg: "hallway", sfx: "books_tumble" },
+      { s: "toya", t: "우, 우와…!", c: [["toya","default"]], solo: true, bg: "hallway", emote: "spring" }
     ],
     next: "day1_hub"
   },
@@ -2283,6 +2325,116 @@ function playBagSFX() {
   } catch (e) {}
 }
 
+function playFootstepsSFX() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    const now = audioCtx.currentTime;
+    // 터벅, 터벅, 터벅, 터벅 (느린 복도 발걸음 4번)
+    [0.0, 0.5, 1.0, 1.5].forEach((off) => {
+      const osc = audioCtx.createOscillator();
+      const og = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(96, now + off);
+      osc.frequency.exponentialRampToValueAtTime(42, now + off + 0.12);
+      og.gain.setValueAtTime(0.32, now + off);
+      og.gain.exponentialRampToValueAtTime(0.001, now + off + 0.15);
+      osc.connect(og); og.connect(audioCtx.destination);
+      osc.start(now + off); osc.stop(now + off + 0.17);
+
+      const dur = 0.13;
+      const bufSize = Math.floor(audioCtx.sampleRate * dur);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+      const src = audioCtx.createBufferSource(); src.buffer = buf;
+      const flt = audioCtx.createBiquadFilter(); flt.type = "lowpass";
+      flt.frequency.setValueAtTime(520, now + off);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.12, now + off);
+      g.gain.exponentialRampToValueAtTime(0.001, now + off + dur);
+      src.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
+      src.start(now + off);
+    });
+  } catch (e) {}
+}
+
+function playThudSFX() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    const now = audioCtx.currentTime;
+    // 툭, 툭, 툭 (책이 손에서 떨어지는 둔탁한 소리 3번)
+    [0.0, 0.65, 1.5].forEach((off, idx) => {
+      const osc = audioCtx.createOscillator();
+      const og = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(155 - idx * 10, now + off);
+      osc.frequency.exponentialRampToValueAtTime(58, now + off + 0.13);
+      og.gain.setValueAtTime(0.36, now + off);
+      og.gain.exponentialRampToValueAtTime(0.001, now + off + 0.18);
+      osc.connect(og); og.connect(audioCtx.destination);
+      osc.start(now + off); osc.stop(now + off + 0.2);
+
+      const dur = 0.09;
+      const bufSize = Math.floor(audioCtx.sampleRate * dur);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / bufSize);
+      const src = audioCtx.createBufferSource(); src.buffer = buf;
+      const flt = audioCtx.createBiquadFilter(); flt.type = "bandpass";
+      flt.frequency.setValueAtTime(720, now + off);
+      flt.Q.setValueAtTime(0.9, now + off);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.16, now + off);
+      g.gain.exponentialRampToValueAtTime(0.001, now + off + dur);
+      src.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
+      src.start(now + off);
+    });
+  } catch (e) {}
+}
+
+function playBooksTumbleSFX() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    const now = audioCtx.currentTime;
+    // 후당당! (책 여러 권이 우르르 쏟아지는 소리)
+    [0.0, 0.11, 0.23, 0.36, 0.5, 0.68, 0.9, 1.15].forEach((off, idx) => {
+      const osc = audioCtx.createOscillator();
+      const og = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(210 - idx * 14, now + off);
+      osc.frequency.exponentialRampToValueAtTime(62, now + off + 0.12);
+      og.gain.setValueAtTime(0.34 - idx * 0.025, now + off);
+      og.gain.exponentialRampToValueAtTime(0.001, now + off + 0.16);
+      osc.connect(og); og.connect(audioCtx.destination);
+      osc.start(now + off); osc.stop(now + off + 0.18);
+    });
+    // 종이 바스락 (후다닥)
+    const dur = 0.9;
+    const bufSize = Math.floor(audioCtx.sampleRate * dur);
+    const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+        const env = Math.sin((i / bufSize) * Math.PI);
+        d[i] = (Math.random() * 2 - 1) * env * (0.5 + 0.5 * Math.sin(i * 0.002));
+    }
+    const src = audioCtx.createBufferSource(); src.buffer = buf;
+    const flt = audioCtx.createBiquadFilter(); flt.type = "bandpass";
+    flt.frequency.setValueAtTime(1600, now);
+    flt.Q.setValueAtTime(0.8, now);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.2, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    src.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
+    src.start(now);
+  } catch (e) {}
+}
+
 function playWriteSFX() {
   if (!soundOn) return;
   try {
@@ -2685,11 +2837,11 @@ function playCrashSFX() {
   } catch (e) {}
 }
 
-function renderChars(chars, speakerId, emote) {
+function renderChars(chars, speakerId, emote, noAutoAkito) {
   charLayer.innerHTML = "";
   let list = Array.isArray(chars) ? chars.slice() : [];
   const hasAkito = list.some(([id]) => id === "akito");
-  if (!hasAkito && (speakerId === "akito" || list.length > 0)) {
+  if (!noAutoAkito && !hasAkito && (speakerId === "akito" || list.length > 0)) {
     const akitoState = speakerId === "akito" ? "default" : "dim";
     list.unshift(["akito", akitoState]);
   }
@@ -2813,7 +2965,7 @@ function renderCurrentLine() {
     }
   });
   if (stageElFx) {
-    if (line.fx === "flashback") stageElFx.classList.add("flashback");
+    if (scene.flashback || line.fx === "flashback") stageElFx.classList.add("flashback");
     else stageElFx.classList.remove("flashback");
     if (line.fx === "akito_closer_pink") {
       stageElFx.classList.add("pink-deep");
@@ -2854,14 +3006,20 @@ function renderCurrentLine() {
       if (anS) anS.classList.add("an-run-right");
     }, 30);
   }
-  const allSfx = ["stairs", "stairs_down", "stairs_heavy", "crash", "grab", "shove", "run_away", "heavy_give", "walk_end", "bell", "bell_morning", "bell_start", "bell_end", "bell_closing", "bag", "write", "door", "stand", "chalk_time", "smile_pause"];
+  if (line.fx === "toya_pace") {
+    setTimeout(() => {
+      const ts = document.querySelector('.char-slot[data-char="toya"]');
+      if (ts) ts.classList.add("toya-pace");
+    }, 30);
+  }
+  const allSfx = ["stairs", "stairs_down", "stairs_heavy", "crash", "grab", "shove", "run_away", "heavy_give", "walk_end", "bell", "bell_morning", "bell_start", "bell_end", "bell_closing", "bag", "write", "door", "stand", "chalk_time", "smile_pause", "walk_steps", "thud3", "books_tumble"];
   if (allSfx.includes(line.sfx)) {
     speakerTag.style.display = "none";
     dialogueBox.style.display = "none";
     if (["bell", "bell_morning", "bell_start", "bell_end", "bell_closing", "stairs", "stairs_down", "stairs_heavy", "crash", "walk_end", "door"].includes(line.sfx)) {
       charLayer.innerHTML = "";
     } else if (line.c && line.c.length) {
-      renderChars(line.c, null, null);
+      renderChars(line.c, null, null, line.solo);
     }
     if (line.sfx === "stairs") playStairsSFX();
     if (line.sfx === "stairs_down") playStairsDownSFX();
@@ -2894,6 +3052,9 @@ function renderCurrentLine() {
       playChalkSFX();
       if (tpBanner) tpBanner.style.display = "flex";
     }
+    if (line.sfx === "walk_steps") playFootstepsSFX();
+    if (line.sfx === "thud3") playThudSFX();
+    if (line.sfx === "books_tumble") playBooksTumbleSFX();
     if (line.banner && tpBanner) {
       tpBanner.textContent = line.banner;
       tpBanner.style.display = "flex";
@@ -2902,7 +3063,7 @@ function renderCurrentLine() {
     const waitMap = {
       bell: 4500, bell_end: 4500, bell_morning: 3800, bell_start: 4200, bell_closing: 4500,
       stairs: 2300, stairs_down: 2000, stairs_heavy: 2800, crash: 1100, heavy_give: 900, walk_end: 1500, bag: 1100, write: 1200, door: 850,
-      stand: 900, chalk_time: 2300, smile_pause: 1600
+      stand: 900, chalk_time: 2300, smile_pause: 1600, walk_steps: 2100, thud3: 3600, books_tumble: 1900
     };
     const waitMs = line.banner ? 3000 : (waitMap[line.sfx] || 1200);
     window.__sfxNextTimer = setTimeout(() => {
@@ -2922,7 +3083,7 @@ function renderCurrentLine() {
   } else {
     speakerTag.style.display = "none";
   }
-  renderChars(line.c, line.s, line.emote);
+  renderChars(line.c, line.s, line.emote, line.solo);
   if (line.emote === "q") playQuestionSFX();
   if (line.emote === "bang" || line.emote === "bang_angry") playExclaimSFX();
   typeText(line.t);
@@ -3345,7 +3506,9 @@ setInterval(() => {
     } else if (typeof SCENES !== "undefined" && SCENES[_jp]) {
       hideOverlays();
       state.sceneId = _jp;
-      state.lineIdx = 0;
+      const _lnRaw = parseInt(new URLSearchParams(window.location.search).get("line") || "0", 10);
+      const _maxLn = SCENES[_jp].lines.length - 1;
+      state.lineIdx = (_lnRaw > 0 && _lnRaw <= _maxLn) ? _lnRaw : 0;
       if (typeof renderCurrentLine === "function") renderCurrentLine();
     }
   } catch (e) { console.error("jump err", e); }
