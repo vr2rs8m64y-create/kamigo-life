@@ -1446,7 +1446,7 @@ const BG_IMAGES = {
 
 const CHAR_INFO = {
   akito:  { name: "아키토", color: "#ff7b3b", initial: "A", tag: "주인공", emo: { default: "😏", blush: "😳", sweat: "😅", happy: "😆" }, imgs: { default: "images/akito_standing_default.png", talk: "images/akito_standing_talk.png", sweat: "images/akito_standing_sweat.png", panic_hw: "images/akito_standing_panic_hw.png", wtf_math: "images/akito_standing_wtf_math.png", wtf_math_sweat: "images/akito_standing_wtf_math_sweat.png", relief_sweat: "images/akito_standing_relief_sweat.png", smirk: "images/akito_standing_smirk.png", relief_smile: "images/akito_standing_relief_smile.png", hand_talk_calm: "images/akito_standing_hand_talk_calm.png", panic_talk: "images/akito_standing_panic_talk.png" } },
-  an:     { name: "안",     color: "#0098d8", initial: "안", tag: "라이벌/파트너", emo: { default: "😄", happy: "✨", blush: "😳", angry: "😤" }, imgs: { default: "images/an_standing_default.png", curious: "images/an_standing_curious.png", happy: "images/an_standing_happy.png", panic: "images/an_standing_panic.png", shock_hw: "images/an_standing_shock_hw.png", fluster_hw: "images/an_standing_fluster_hw.png", smug_lucky: "images/an_standing_smug_lucky.png", doomed: "images/an_standing_doomed.png", crying_waah: "images/an_standing_crying_waah.png", panic_end: "images/an_standing_panic_end.png", betrayed: "images/an_standing_betrayed.png" } },
+  an:     { name: "안",     color: "#0098d8", initial: "안", tag: "라이벌/파트너", emo: { default: "😄", happy: "✨", blush: "😳", angry: "😤" }, imgs: { default: "images/an_standing_default.png", curious: "images/an_standing_curious.png", happy: "images/an_standing_happy.png", panic: "images/an_standing_panic.png", shock_hw: "images/an_standing_shock_hw.png", fluster_hw: "images/an_standing_fluster_hw.png", smug_lucky: "images/an_standing_smug_lucky.png", doomed: "images/an_standing_doomed.png", crying_waah: "images/an_standing_crying_waah.png", blush_fluster: "images/an_standing_blush_fluster.png", panic_end: "images/an_standing_panic_end.png", betrayed: "images/an_standing_betrayed.png" } },
   ena:    { name: "에나",   color: "#b87c55", initial: "에", tag: "누나", emo: { default: "😒", happy: "😊", blush: "😳", angry: "💢" }, imgs: {} },
   minori: { name: "미노리", color: "#f5924f", initial: "미", tag: "후배/응원", emo: { default: "😊", happy: "🌟", blush: "😳", shy: "🥺" }, imgs: {} },
   airi:   { name: "아이리", color: "#eb6f9b", initial: "아", tag: "프로/선배", emo: { default: "😤", happy: "😄", blush: "😳", shy: "🫣" }, imgs: {} },
@@ -1640,8 +1640,8 @@ const SCENES = {
       { s: "an", t: "으,으아…! 사,상자가 떨어졌네..! 빠,빨리 주워야겠다아…~! 하,하핫…!", c: [["akito","sweat"],["an","panic_end"]], bg: "hallway", sfx: "heartbeat", fx: "silence_hb" },
       { s: "akito", t: "….어이,진짜 괜찮냐? 얼굴 빨개졌다고.", c: [["akito","hand_talk_calm"],["an","panic_end"]], bg: "hallway", sfx: "heartbeat", fx: "akito_step_in" },
       { s: "an", t: "…!!", c: [["akito","hand_talk_calm"],["an","shock_hw"]], bg: "hallway", sfx: "surprise_hb", fx: "silence_hb", emote: "bang" },
-      { s: "an", t: "괘,괜찮으니까아아..!!!!", c: [["akito","sweat"],["an","crying_waah"]], bg: "hallway", sfx: "heartbeat_loud", fx: "silence_hb" },
-      { s: null, t: "", c: [["akito","sweat"],["an","crying_waah"]], bg: "hallway", sfx: "run_away", fx: "an_run_right" },
+      { s: "an", t: "괘,괜찮으니까아아..!!!!", c: [["akito","sweat"],["an","blush_fluster"]], bg: "hallway", sfx: "heartbeat_loud", fx: "silence_hb" },
+      { s: null, t: "", c: [["akito","sweat"],["an","blush_fluster"]], bg: "hallway", sfx: "run_away", fx: "an_run_right" },
       { s: "akito", t: "어,어이 안…!", c: [["akito","panic_talk"]], bg: "hallway", fx: "after_run" },
       { s: "akito", t: "….", c: [["akito","sweat"]], bg: "hallway", fx: "after_run" },
       { s: "akito", t: "안녀석…! 박스를 다 두고…!", c: [["akito","wtf_math"]], bg: "hallway", fx: "after_run", emote: "angry" }
