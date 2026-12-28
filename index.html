@@ -1311,8 +1311,20 @@
   #char-layer {
     transform-origin: center 42%;
   }
+  @-webkit-keyframes romanceBlurIn {
+    0%   { opacity: 0; -webkit-filter: blur(9px) brightness(1.18); filter: blur(9px) brightness(1.18); }
+    100% { opacity: 1; -webkit-filter: blur(0px) brightness(1); filter: blur(0px) brightness(1); }
+  }
+  @keyframes romanceBlurIn {
+    0%   { opacity: 0; -webkit-filter: blur(9px) brightness(1.18); filter: blur(9px) brightness(1.18); }
+    100% { opacity: 1; -webkit-filter: blur(0px) brightness(1); filter: blur(0px) brightness(1); }
+  }
   #char-layer.akito-close {
     transform: scale(1.18) translateY(3.2cqi);
+  }
+  #char-layer.akito-close-blur {
+    -webkit-animation: romanceBlurIn 1.4s ease-out both;
+    animation: romanceBlurIn 1.4s ease-out both;
   }
   #char-layer.akito-closer {
     transform: scale(1.36) translateY(5.6cqi);
@@ -2963,13 +2975,14 @@ function renderCurrentLine() {
     }
   }
   if (line.fx === "akito_close") {
-    charLayer.classList.remove("akito-closer");
-    charLayer.classList.add("akito-close");
+    charLayer.classList.remove("akito-closer", "akito-close-blur");
+    void charLayer.offsetWidth;
+    charLayer.classList.add("akito-close", "akito-close-blur");
   } else if (line.fx === "akito_closer_blink" || line.fx === "akito_closer_pink") {
-    charLayer.classList.remove("akito-close");
+    charLayer.classList.remove("akito-close", "akito-close-blur");
     charLayer.classList.add("akito-closer");
   } else {
-    charLayer.classList.remove("akito-close", "akito-closer");
+    charLayer.classList.remove("akito-close", "akito-closer", "akito-close-blur");
   }
   if (line.fx === "akito_step_in") {
     setTimeout(() => {
@@ -3001,11 +3014,11 @@ function renderCurrentLine() {
     if (line.sfx === "stairs") playStairsSFX();
     if (line.sfx === "stairs_down") playStairsDownSFX();
     if (line.sfx === "stairs_heavy") playStairsHeavySFX();
-    if (line.sfx === "crash") { playCrashSFX(); setTimeout(startRomanticBGM, 650); }
+    if (line.sfx === "crash") { playCrashSFX(); setTimeout(startRomanticBGM, 2000); }
     if (line.sfx === "grab") playGrabSFX();
     if (line.sfx === "heavy_give") playHeavyGiveSFX();
     if (line.sfx === "grab") {
-      setTimeout(() => { state.lineIdx++; renderCurrentLine(); }, 1050);
+      setTimeout(() => { state.lineIdx++; renderCurrentLine(); }, 1650);
     }
     if (line.sfx === "shove") {
       stopRomanticBGM(false);
@@ -3039,7 +3052,7 @@ function renderCurrentLine() {
     if (window.__sfxNextTimer) clearTimeout(window.__sfxNextTimer);
     const waitMap = {
       bell: 4500, bell_end: 4500, bell_morning: 3800, bell_start: 4200, bell_closing: 4500,
-      stairs: 2300, stairs_down: 2000, stairs_heavy: 2800, crash: 1100, heavy_give: 900, walk_end: 1500, bag: 1100, write: 1200, door: 850,
+      stairs: 2300, stairs_down: 2000, stairs_heavy: 2800, crash: 2200, heavy_give: 900, walk_end: 1500, bag: 1100, write: 1200, door: 850,
       stand: 900, chalk_time: 2300, smile_pause: 1600, walk_steps: 2100, thud3: 3600, books_tumble: 1900
     };
     const waitMs = line.banner ? 3000 : (waitMap[line.sfx] || 1200);
