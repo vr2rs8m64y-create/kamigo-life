@@ -1301,8 +1301,7 @@
         <div class="day-badge" id="day-badge">DAY 1</div>
       </div>
       <div class="hud-right">
-        <button class="hud-btn" id="btn-aff">호감도</button>
-        <button class="hud-btn" id="btn-log">로그</button>
+        <button class="hud-btn" id="btn-log">대사창</button>
         <button class="hud-btn" id="btn-sound">소리 ON</button>
         <button class="hud-btn" id="btn-home">타이틀</button>
       </div>
@@ -1414,7 +1413,7 @@
     <div class="modal-backdrop" id="modal-log">
       <div class="modal-card">
         <div class="modal-head">
-          <div class="modal-title">지난 대사 로그</div>
+          <div class="modal-title">대사창</div>
           <button class="modal-close" data-close="modal-log">✕</button>
         </div>
         <div class="modal-body" id="log-body"></div>
@@ -2931,7 +2930,7 @@ function showChoices(prompt, options) {
           state.aff[k] = Math.min(6, (state.aff[k] || 0) + v);
         });
       }
-      if (opt.toast) showToast("💖 " + opt.toast);
+      /* 호감도 토스트 제거 (내부 수치는 엔딩 판정용으로 유지) */
       if (opt.ending) {
         showEnding(opt.ending);
       } else if (opt.next) {
@@ -3051,8 +3050,9 @@ function openLog() {
   body.innerHTML = state.log.length
     ? state.log.map(l => `<div class="log-entry">${l.s ? `<span class="log-spk">${l.s}</span>` : ""}${l.t}</div>`).join("")
     : `<div class="log-entry">아직 지나간 대사가 없어요.</div>`;
-  body.scrollTop = body.scrollHeight;
   document.getElementById("modal-log").classList.add("open");
+  requestAnimationFrame(() => { body.scrollTop = body.scrollHeight; });
+  setTimeout(() => { body.scrollTop = body.scrollHeight; }, 60);
 }
 
 /* =========================================================
