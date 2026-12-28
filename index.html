@@ -2408,12 +2408,27 @@ function playStairsHeavySFX() {
 }
 
 
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+function pauseMainBGM() {
+  if (typeof bgmTimer !== "undefined" && bgmTimer) {
+    clearInterval(bgmTimer);
+    bgmTimer = null;
+  }
+  if (typeof bgmPlaying !== "undefined") bgmPlaying = false;
+}
+
 let romanticBgmTimer = null;
 function startRomanticBGM() {
+  pauseMainBGM();
   if (romanticBgmTimer) return;
   try {
-    const ctx = getAudioCtx();
-    // Dreamy Fmaj7 -> Em7 -> Dm7 -> Cmaj7 progression (soft music-box/electric piano feel)
+    getAudioCtx();
+    // Warm romantic progression (Fmaj7 -> Em7 -> Dm7 -> Cmaj7), clearly audible on iPhone speakers!
     const chords = [
       [349.23, 440.00, 523.25, 659.25],
       [329.63, 392.00, 493.88, 587.33],
@@ -2423,31 +2438,45 @@ function startRomanticBGM() {
     let step = 0;
     const playNote = () => {
       try {
-        if (typeof state !== "undefined" && state.muted) return;
+        if (typeof soundOn !== "undefined" && !soundOn) return;
         const c = getAudioCtx();
         const now = c.currentTime;
         const chord = chords[Math.floor(step / 4) % chords.length];
         const freq = chord[step % 4];
+        // Bell/music-box lead note
         const osc = c.createOscillator();
         const g = c.createGain();
-        osc.type = "sine";
+        osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, now);
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(0.055, now + 0.04);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+        g.gain.linearRampToValueAtTime(0.13, now + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
         osc.connect(g); g.connect(c.destination);
-        osc.start(now); osc.stop(now + 1.5);
+        osc.start(now); osc.stop(now + 1.4);
+        // Warm soft bass pad on beat 1 of each chord
+        if (step % 4 === 0) {
+          const pad = c.createOscillator();
+          const pg = c.createGain();
+          pad.type = "sine";
+          pad.frequency.setValueAtTime(chord[0] / 2, now);
+          pg.gain.setValueAtTime(0.0001, now);
+          pg.gain.linearRampToValueAtTime(0.09, now + 0.12);
+          pg.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+          pad.connect(pg); pg.connect(c.destination);
+          pad.start(now); pad.stop(now + 2.0);
+        }
         step++;
       } catch (e) {}
     };
     playNote();
-    romanticBgmTimer = setInterval(playNote, 520);
+    romanticBgmTimer = setInterval(playNote, 480);
   } catch (e) {}
 }
 function stopRomanticBGM() {
   if (romanticBgmTimer) {
     clearInterval(romanticBgmTimer);
     romanticBgmTimer = null;
+    if (typeof soundOn !== "undefined" && soundOn && typeof startBGM === "function") startBGM();
   }
 }
 
@@ -2479,19 +2508,19 @@ function playHeartbeatSFX() {
   try {
     const ctx = getAudioCtx();
     const now = ctx.currentTime;
-    [0, 0.24, 0.92, 1.16].forEach((offset, idx) => {
+    [0, 0.22, 0.88, 1.1].forEach((offset, idx) => {
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
-      osc.type = "sine";
-      const peak = (idx % 2 === 0) ? 0.42 : 0.3;
-      const f0 = (idx % 2 === 0) ? 74 : 62;
+      osc.type = "triangle";
+      const peak = (idx % 2 === 0) ? 0.65 : 0.46;
+      const f0 = (idx % 2 === 0) ? 115 : 94;
       osc.frequency.setValueAtTime(f0, now + offset);
-      osc.frequency.exponentialRampToValueAtTime(34, now + offset + 0.16);
+      osc.frequency.exponentialRampToValueAtTime(48, now + offset + 0.16);
       g.gain.setValueAtTime(0.0001, now + offset);
-      g.gain.linearRampToValueAtTime(peak, now + offset + 0.025);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.2);
+      g.gain.linearRampToValueAtTime(peak, now + offset + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.21);
       osc.connect(g); g.connect(ctx.destination);
-      osc.start(now + offset); osc.stop(now + offset + 0.22);
+      osc.start(now + offset); osc.stop(now + offset + 0.23);
     });
   } catch (e) {}
 }
@@ -3044,7 +3073,7 @@ function ensureAudioRunning() {
 ensureAudioRunning();
 ["touchstart", "touchend", "pointerdown", "click", "keydown"].forEach((ev) => {
   document.addEventListener(ev, () => {
-    if (soundOn && (!bgmPlaying || !audioCtx || audioCtx.state !== "running")) {
+    if (soundOn && !romanticBgmTimer && (!bgmPlaying || !audioCtx || audioCtx.state !== "running")) {
       ensureAudioRunning();
     }
   }, { passive: true });
