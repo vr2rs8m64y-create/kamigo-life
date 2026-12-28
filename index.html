@@ -1680,7 +1680,7 @@ const SCENES = {
       { s: null, t: "", c: [], bg: "hallway", sfx: "crash", fx: "shake" },
       { s: null, t: "", c: [["akito","panic_hw"]], bg: "hallway", sfx: "grab", fx: "akito_close" },
       { s: "akito", t: "어이 안…!", c: [["akito","panic_talk"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_blink", blink: true },
-      { s: "akito", t: "괜찮아?!!", c: [["akito","panic_talk"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_pink" },
+      { s: "akito", t: "괜찮아?!!", c: [["akito","panic_talk"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_pink", bgm: "romantic" },
       { s: "an", t: "아…엇,어어…", c: [["akito","panic_hw"]], bg: "hallway", fx: "akito_closer_pink", blink: true },
       { s: "an", t: "괜찮…아..", c: [["akito","panic_hw"]], bg: "hallway", fx: "akito_closer_pink" },
       { s: "an", t: "'어라….? 두근…?'", c: [["akito","panic_hw"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_pink", blink: true },
@@ -2964,6 +2964,7 @@ function renderCurrentLine() {
   }
   const tpBanner = document.getElementById("timepass-banner");
   if (tpBanner) { tpBanner.style.display = "none"; tpBanner.textContent = "— 잠시 후 —"; }
+  if (line.bgm === "romantic") startRomanticBGM();
   if (line.sfx === "heartbeat") playHeartbeatSFX();
   if (line.sfx === "heartbeat_loud") playHeartbeatLoudSFX();
   if (line.sfx === "surprise_hb") playSurpriseHeartbeatSFX();
@@ -3056,7 +3057,7 @@ function renderCurrentLine() {
     if (line.sfx === "stairs") playStairsSFX();
     if (line.sfx === "stairs_down") playStairsDownSFX();
     if (line.sfx === "stairs_heavy") playStairsHeavySFX();
-    if (line.sfx === "crash") { playCrashSFX(); setTimeout(startRomanticBGM, 2000); }
+    if (line.sfx === "crash") { playCrashSFX(); }
     if (line.sfx === "grab") playGrabSFX();
     if (line.sfx === "heavy_give") playHeavyGiveSFX();
     if (line.sfx === "grab") {
