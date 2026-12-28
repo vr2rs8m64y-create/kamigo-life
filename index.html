@@ -1702,6 +1702,30 @@ const SCENES = {
       { s: null, t: "", c: [["toya","default"]], solo: true, bg: "hallway", sfx: "books_tumble" },
       { s: "toya", t: "우으으…", c: [["toya","default"]], solo: true, bg: "hallway", emote: "spring" }
     ],
+    choice: {
+      prompt: "어디로 갈까?",
+      options: [
+        { label: "토우야에게 간다", next: "d1_lunch_toya" },
+        { label: "안한테 간다", next: "d1_lunch_an" }
+      ]
+    }
+  },
+
+  d1_lunch_toya: {
+    bg: "hallway",
+    day: "DAY 1 · 점심시간",
+    lines: [
+      { s: "akito", t: "(토우야 루트 대사는 다음에 채워 넣을게요!)", c: [["akito","talk"]], bg: "hallway" }
+    ],
+    next: "day1_hub"
+  },
+
+  d1_lunch_an: {
+    bg: "class",
+    day: "DAY 1 · 점심시간",
+    lines: [
+      { s: "akito", t: "(안 루트 대사는 다음에 채워 넣을게요!)", c: [["akito","talk"]], bg: "class" }
+    ],
     next: "day1_hub"
   },
 
