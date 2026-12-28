@@ -1258,41 +1258,55 @@
   #bg-layer,
   #bg-layer-prev,
   #char-layer {
-    transition: filter 2s ease-in-out, transform 0.75s cubic-bezier(.22,.85,.32,1);
+    will-change: filter, -webkit-filter;
+    transition: filter 2s ease-in-out, -webkit-filter 2s ease-in-out, transform 0.75s cubic-bezier(.22,.85,.32,1);
   }
   #stage.flashback #bg-layer,
   #stage.flashback #bg-layer-prev,
   #stage.flashback #char-layer {
+    -webkit-filter: grayscale(0.88) brightness(1.06) contrast(0.92);
     filter: grayscale(0.88) brightness(1.06) contrast(0.92);
   }
-  @keyframes fbHaze {
-    0% { filter: blur(0px) grayscale(var(--fb-g0, 0)); }
-    40% { filter: blur(3.5px) brightness(1.08) grayscale(0.45); }
-    100% { filter: blur(0px) grayscale(var(--fb-g1, 0.88)); }
+  @-webkit-keyframes fbEnterHaze {
+    0%   { -webkit-filter: blur(0px) grayscale(0) brightness(1); filter: blur(0px) grayscale(0) brightness(1); }
+    40%  { -webkit-filter: blur(6px) grayscale(0.55) brightness(1.12); filter: blur(6px) grayscale(0.55) brightness(1.12); }
+    100% { -webkit-filter: blur(0px) grayscale(0.88) brightness(1.06) contrast(0.92); filter: blur(0px) grayscale(0.88) brightness(1.06) contrast(0.92); }
+  }
+  @keyframes fbEnterHaze {
+    0%   { -webkit-filter: blur(0px) grayscale(0) brightness(1); filter: blur(0px) grayscale(0) brightness(1); }
+    40%  { -webkit-filter: blur(6px) grayscale(0.55) brightness(1.12); filter: blur(6px) grayscale(0.55) brightness(1.12); }
+    100% { -webkit-filter: blur(0px) grayscale(0.88) brightness(1.06) contrast(0.92); filter: blur(0px) grayscale(0.88) brightness(1.06) contrast(0.92); }
+  }
+  @-webkit-keyframes fbExitHaze {
+    0%   { -webkit-filter: blur(0px) grayscale(0.88) brightness(1.06) contrast(0.92); filter: blur(0px) grayscale(0.88) brightness(1.06) contrast(0.92); }
+    40%  { -webkit-filter: blur(6px) grayscale(0.45) brightness(1.12); filter: blur(6px) grayscale(0.45) brightness(1.12); }
+    100% { -webkit-filter: blur(0px) grayscale(0) brightness(1); filter: blur(0px) grayscale(0) brightness(1); }
+  }
+  @keyframes fbExitHaze {
+    0%   { -webkit-filter: blur(0px) grayscale(0.88) brightness(1.06) contrast(0.92); filter: blur(0px) grayscale(0.88) brightness(1.06) contrast(0.92); }
+    40%  { -webkit-filter: blur(6px) grayscale(0.45) brightness(1.12); filter: blur(6px) grayscale(0.45) brightness(1.12); }
+    100% { -webkit-filter: blur(0px) grayscale(0) brightness(1); filter: blur(0px) grayscale(0) brightness(1); }
   }
   #stage.fb-enter #bg-layer,
   #stage.fb-enter #bg-layer-prev,
   #stage.fb-enter #char-layer {
-    --fb-g0: 0;
-    --fb-g1: 0.88;
-    animation: fbHaze 2s ease-in-out both;
+    -webkit-animation: fbEnterHaze 2s ease-in-out both !important;
+    animation: fbEnterHaze 2s ease-in-out both !important;
   }
   #stage.fb-exit #bg-layer,
   #stage.fb-exit #bg-layer-prev,
   #stage.fb-exit #char-layer {
-    --fb-g0: 0.88;
-    --fb-g1: 0;
-    animation: fbHaze 2s ease-in-out both;
+    -webkit-animation: fbExitHaze 2s ease-in-out both !important;
+    animation: fbExitHaze 2s ease-in-out both !important;
   }
   #stage::before {
     transition: background 2s ease-in-out, opacity 2s ease-in-out;
   }
   #stage.flashback::before {
-    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.12) 38%, rgba(215,215,220,0.34) 100%) !important;
+    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.14) 35%, rgba(215,215,220,0.36) 100%) !important;
   }
   #char-layer {
     transform-origin: center 42%;
-    transition: transform 0.75s cubic-bezier(.22,.85,.32,1);
   }
   #char-layer.akito-close {
     transform: scale(1.18) translateY(3.2cqi);
