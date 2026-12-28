@@ -1263,6 +1263,15 @@
   #stage.pink-deep::after {
     background: radial-gradient(circle at 50% 42%, rgba(255, 175, 215, 0.18), rgba(255, 110, 175, 0.36)) !important;
   }
+  #stage.flashback #bg-layer,
+  #stage.flashback #bg-layer-prev,
+  #stage.flashback #char-layer {
+    filter: grayscale(0.85) brightness(1.06) contrast(0.92);
+    transition: filter 0.45s ease;
+  }
+  #stage.flashback::before {
+    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.10) 40%, rgba(215,215,220,0.30) 100%) !important;
+  }
   #char-layer {
     transform-origin: center 42%;
     transition: transform 0.75s cubic-bezier(.22,.85,.32,1);
@@ -1643,7 +1652,13 @@ const SCENES = {
       { s: null, t: "", c: [["akito","sweat"],["an","blush_fluster"]], bg: "hallway", sfx: "run_away", fx: "an_run_right" },
       { s: "akito", t: "어,어이 안…!", c: [["akito","panic_talk"]], bg: "hallway", fx: "after_run" },
       { s: "akito", t: "….", c: [["akito","sweat"]], bg: "hallway", fx: "after_run" },
-      { s: "akito", t: "안녀석…! 박스를 다 두고…!", c: [["akito","wtf_math"]], bg: "hallway", fx: "after_run", emote: "angry" }
+      { s: "akito", t: "안녀석…! 박스를 다 두고…!", c: [["akito","wtf_math"]], bg: "hallway", fx: "after_run", emote: "angry" },
+      { s: null, t: "", c: [], bg: "class", fade: true, sfx: "bell_closing", banner: "그렇게 오전 수업이 다 지나가고, 점심시간." },
+      { s: "akito", t: "아, 맞다. 안 녀석이 아까 할 말이 있다고 했었는데.", c: [["akito","talk"]], bg: "class" },
+      { s: "an", t: "아 아키토! 오늘있잖아~!", c: [["akito","dim"],["an","default"]], bg: "class", fx: "flashback" },
+      { s: "an", t: "아 그래? 그래서말인데~", c: [["akito","dim"],["an","happy"]], bg: "class", fx: "flashback" },
+      { s: "an", t: "헉 선생님오신다…! 이따얘기해!", c: [["akito","dim"],["an","panic"]], bg: "class", fx: "flashback" },
+      { s: "akito", t: "아.. 어,어 그래.", c: [["akito","sweat"],["an","panic"]], bg: "class", fx: "flashback" }
     ],
     next: "day1_hub"
   },
@@ -2782,7 +2797,7 @@ function renderCurrentLine() {
     return;
   }
   const tpBanner = document.getElementById("timepass-banner");
-  if (tpBanner) tpBanner.style.display = "none";
+  if (tpBanner) { tpBanner.style.display = "none"; tpBanner.textContent = "— 잠시 후 —"; }
   if (line.sfx === "heartbeat") playHeartbeatSFX();
   if (line.sfx === "heartbeat_loud") playHeartbeatLoudSFX();
   if (line.sfx === "surprise_hb") playSurpriseHeartbeatSFX();
@@ -2798,6 +2813,8 @@ function renderCurrentLine() {
     }
   });
   if (stageElFx) {
+    if (line.fx === "flashback") stageElFx.classList.add("flashback");
+    else stageElFx.classList.remove("flashback");
     if (line.fx === "akito_closer_pink") {
       stageElFx.classList.add("pink-deep");
     } else {
@@ -2877,13 +2894,17 @@ function renderCurrentLine() {
       playChalkSFX();
       if (tpBanner) tpBanner.style.display = "flex";
     }
+    if (line.banner && tpBanner) {
+      tpBanner.textContent = line.banner;
+      tpBanner.style.display = "flex";
+    }
     if (window.__sfxNextTimer) clearTimeout(window.__sfxNextTimer);
     const waitMap = {
       bell: 4500, bell_end: 4500, bell_morning: 3800, bell_start: 4200, bell_closing: 4500,
       stairs: 2300, stairs_down: 2000, stairs_heavy: 2800, crash: 1100, heavy_give: 900, walk_end: 1500, bag: 1100, write: 1200, door: 850,
       stand: 900, chalk_time: 2300, smile_pause: 1600
     };
-    const waitMs = waitMap[line.sfx] || 1200;
+    const waitMs = line.banner ? 3000 : (waitMap[line.sfx] || 1200);
     window.__sfxNextTimer = setTimeout(() => {
       if (SCENES[state.sceneId] && SCENES[state.sceneId].lines[state.lineIdx] === line) {
         state.lineIdx++;
