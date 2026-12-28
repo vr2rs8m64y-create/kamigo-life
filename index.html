@@ -3030,10 +3030,7 @@ function renderCurrentLine() {
       if (akS) akS.classList.add("akito-step-in");
     }, 30);
   }
-  if (line.keepStepIn) {
-    const akS = document.querySelector(".char-slot[data-char=\"akito\"]");
-    if (akS) akS.classList.add("akito-step-in-hold");
-  }
+
   if (line.fx === "an_run_right") {
     setTimeout(() => {
       const anS = document.querySelector(".char-slot[data-char=\"an\"]");
@@ -3060,6 +3057,10 @@ function renderCurrentLine() {
       charLayer.innerHTML = "";
     } else if (line.c && line.c.length) {
       renderChars(line.c, null, null, line.solo);
+      if (line.keepStepIn) {
+        const akS = document.querySelector('.char-slot[data-char="akito"]');
+        if (akS) akS.classList.add("akito-step-in-hold");
+      }
     }
     if (line.sfx === "stairs") playStairsSFX();
     if (line.sfx === "stairs_down") playStairsDownSFX();
@@ -3124,6 +3125,10 @@ function renderCurrentLine() {
     speakerTag.style.display = "none";
   }
   renderChars(line.c, line.s, line.emote, line.solo);
+  if (line.keepStepIn) {
+    const akS = document.querySelector('.char-slot[data-char="akito"]');
+    if (akS) akS.classList.add("akito-step-in-hold");
+  }
   if (line.emote === "q") playQuestionSFX();
   if (line.emote === "bang" || line.emote === "bang_angry") playExclaimSFX();
   typeText(line.t);
