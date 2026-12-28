@@ -1232,7 +1232,7 @@ const BG_IMAGES = {
 };
 
 const CHAR_INFO = {
-  akito:  { name: "아키토", color: "#ff7b3b", initial: "A", tag: "주인공", emo: { default: "😏", blush: "😳", sweat: "😅", happy: "😆" }, imgs: { default: "images/akito_standing_default.png", talk: "images/akito_standing_talk.png", sweat: "images/akito_standing_sweat.png" } },
+  akito:  { name: "아키토", color: "#ff7b3b", initial: "A", tag: "주인공", emo: { default: "😏", blush: "😳", sweat: "😅", happy: "😆" }, imgs: { default: "images/akito_standing_default.png", talk: "images/akito_standing_talk.png", sweat: "images/akito_standing_sweat.png", panic_hw: "images/akito_standing_panic_hw.png" } },
   an:     { name: "안",     color: "#0098d8", initial: "안", tag: "라이벌/파트너", emo: { default: "😄", happy: "✨", blush: "😳", angry: "😤" }, imgs: { default: "images/an_standing_default.png", curious: "images/an_standing_curious.png", happy: "images/an_standing_happy.png", panic: "images/an_standing_panic.png", shock_hw: "images/an_standing_shock_hw.png", fluster_hw: "images/an_standing_fluster_hw.png", smug_lucky: "images/an_standing_smug_lucky.png", doomed: "images/an_standing_doomed.png", panic_end: "images/an_standing_panic_end.png", betrayed: "images/an_standing_betrayed.png" } },
   ena:    { name: "에나",   color: "#b87c55", initial: "에", tag: "누나", emo: { default: "😒", happy: "😊", blush: "😳", angry: "💢" }, imgs: {} },
   minori: { name: "미노리", color: "#f5924f", initial: "미", tag: "후배/응원", emo: { default: "😊", happy: "🌟", blush: "😳", shy: "🥺" }, imgs: {} },
@@ -1327,9 +1327,9 @@ const SCENES = {
       { s: "teacher", t: "…..이상~", c: [], bg: "class" },
       { s: "teacher", t: "그리고 안은 잠깐 내려와~", c: [], bg: "class" },
       { s: "an", t: "네? 앗 네에~!", c: [["akito","dim"],["an","curious"]], bg: "class" },
-      { s: "akito", t: "안 녀석.. 또 무슨 사고라도 쳤나.", c: [["akito","default"]], bg: "class" },
+      { s: "akito", t: "안 녀석.. 또 무슨 사고라도 쳤나.", c: [["akito","sweat"]], bg: "class" },
       { s: "akito", t: "1교시 수학…", c: [["akito","default"]], bg: "class" },
-      { s: "akito", t: "…아 맞다, 수학숙제 있었는데. 젠장…", c: [["akito","default"]], bg: "class" },
+      { s: "akito", t: "…아 맞다, 수학숙제 있었는데. 젠장…", c: [["akito","panic_hw"]], bg: "class" },
       { s: null, t: "", c: [["akito","default"]], bg: "class", sfx: "bag" },
       { s: "akito", t: "씨발.. 여기서 x가 왜…!", c: [["akito","default"]], bg: "class" },
       { s: null, t: "", c: [["akito","default"]], bg: "class", sfx: "write" },
