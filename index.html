@@ -1217,7 +1217,7 @@
     70% { transform: translate(-8px, -6px); }
     85% { transform: translate(6px, 4px); }
   }
-  #stage.fx-shake {
+  #bg-layer.fx-shake, #bg-layer-prev.fx-shake {
     animation: stageBigShake 0.65s ease-out both;
   }
   #blink-overlay {
@@ -1248,13 +1248,15 @@
   #stage.pink-deep::after {
     background: radial-gradient(circle at 50% 42%, rgba(255, 175, 215, 0.18), rgba(255, 110, 175, 0.36)) !important;
   }
-  .char-slot[data-char="akito"].akito-close {
-    transform: scale(1.18) translateY(3.2cqi);
-    transition: transform 0.6s cubic-bezier(.22,.85,.32,1);
+  #char-layer {
+    transform-origin: center 42%;
+    transition: transform 0.75s cubic-bezier(.22,.85,.32,1);
   }
-  .char-slot[data-char="akito"].akito-closer {
+  #char-layer.akito-close {
+    transform: scale(1.18) translateY(3.2cqi);
+  }
+  #char-layer.akito-closer {
     transform: scale(1.36) translateY(5.6cqi);
-    transition: transform 0.95s cubic-bezier(.22,.85,.32,1);
   }
 
 </style>
@@ -2602,12 +2604,16 @@ function renderCurrentLine() {
   if (line.sfx === "heartbeat") playHeartbeatSFX();
   const stageElFx = document.getElementById("stage");
   const blinkElFx = document.getElementById("blink-overlay");
-  if (stageElFx) {
-    stageElFx.classList.remove("fx-shake");
+  const bgShakeEls = [document.getElementById("bg-layer"), document.getElementById("bg-layer-prev")];
+  bgShakeEls.forEach((el) => {
+    if (!el) return;
+    el.classList.remove("fx-shake");
     if (line.fx === "shake") {
-      void stageElFx.offsetWidth;
-      stageElFx.classList.add("fx-shake");
+      void el.offsetWidth;
+      el.classList.add("fx-shake");
     }
+  });
+  if (stageElFx) {
     if (line.fx === "akito_closer_pink") {
       stageElFx.classList.add("pink-deep");
     } else {
@@ -2621,14 +2627,15 @@ function renderCurrentLine() {
       blinkElFx.classList.add("do-blink");
     }
   }
-  setTimeout(() => {
-    const akSlot = document.querySelector(".char-slot[data-char=\"akito\"]");
-    if (akSlot) {
-      akSlot.classList.remove("akito-close", "akito-closer");
-      if (line.fx === "akito_close") akSlot.classList.add("akito-close");
-      if (line.fx === "akito_closer_blink" || line.fx === "akito_closer_pink") akSlot.classList.add("akito-closer");
-    }
-  }, 30);
+  if (line.fx === "akito_close") {
+    charLayer.classList.remove("akito-closer");
+    charLayer.classList.add("akito-close");
+  } else if (line.fx === "akito_closer_blink" || line.fx === "akito_closer_pink") {
+    charLayer.classList.remove("akito-close");
+    charLayer.classList.add("akito-closer");
+  } else {
+    charLayer.classList.remove("akito-close", "akito-closer");
+  }
   const allSfx = ["stairs", "stairs_down", "stairs_heavy", "crash", "grab", "heavy_give", "walk_end", "bell", "bell_morning", "bell_start", "bell_end", "bell_closing", "bag", "write", "door", "stand", "chalk_time", "smile_pause"];
   if (allSfx.includes(line.sfx)) {
     speakerTag.style.display = "none";
