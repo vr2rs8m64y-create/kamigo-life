@@ -2719,7 +2719,7 @@ function renderChars(chars, speakerId, emote) {
       if (emote !== "q") q.style.color = "#ff4b6e";
       slot.appendChild(q);
     }
-    if (emote === "bang_angry" && isActive) {
+    if ((emote === "angry" || emote === "bang_angry") && isActive) {
       const a = document.createElement("div");
       a.className = "char-emote-angry";
       a.textContent = "💢";
