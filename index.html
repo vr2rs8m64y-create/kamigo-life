@@ -1319,8 +1319,8 @@
   #stage.fb-exit #bg-layer,
   #stage.fb-exit #bg-layer-prev,
   #stage.fb-exit #char-layer {
-    -webkit-animation: fbExitHaze 2s ease-in-out both !important;
-    animation: fbExitHaze 2s ease-in-out both !important;
+    -webkit-animation: fbExitHaze 1s ease-in-out both !important;
+    animation: fbExitHaze 1s ease-in-out both !important;
   }
   #stage::before {
     transition: background 2s ease-in-out, opacity 2s ease-in-out;
@@ -2974,7 +2974,7 @@ function renderCurrentLine() {
       clearTimeout(window.__fbTimer);
       window.__fbTimer = setTimeout(() => {
         stageElFx.classList.remove("fb-enter", "fb-exit");
-      }, 2050);
+      }, _wantFb ? 2050 : 1050);
     }
     if (_wantFb) stageElFx.classList.add("flashback");
     else stageElFx.classList.remove("flashback");
