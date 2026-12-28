@@ -1733,9 +1733,14 @@ const SCENES = {
     bg: "class",
     day: "DAY 1 · 1교시 끝",
     lines: [
-      { s: "akito", t: "(다음 대사를 알려 주시면 바로 채울게요!)", c: [["akito","default"],["an","curious"]], bg: "class" }
+      { s: "math_teacher", t: "아 그래~ 시라이시 양밖에 없구나? 그럼 잠깐 내려와~", c: [], bg: "class" },
+      { s: "an", t: "에에~?! 왜 저만요오~!!", c: [["akito","sweat"],["an","crying_waah"]], bg: "class", emote: "bang_angry" },
+      { s: null, t: "", c: [], bg: "class", sfx: "door" },
+      { s: "akito", t: "…후우. 다행이다, 안 들켰네.", c: [["akito","relief_sweat"]], bg: "class" },
+      { s: null, t: "", c: [], bg: "class", fade: true, sfx: "bell_closing", banner: "그렇게 오전 수업이 다 지나가고, 점심시간." },
+      { s: "akito", t: "아, 맞다. 안 녀석이 아까 할 말이 있다고 했었는데.", c: [["akito","talk"]], bg: "class" }
     ],
-    next: "day1_hub"
+    next: "d1_lunch_fb"
   },
 
   // ---------- DAY 1 허브 ----------
