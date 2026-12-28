@@ -1679,12 +1679,12 @@ const SCENES = {
       { s: "an", t: "꺅..!!", c: [["an","shock_hw"]], solo: true, bg: "hallway", emote: "bang" },
       { s: null, t: "", c: [], bg: "hallway", sfx: "crash", fx: "shake" },
       { s: null, t: "", c: [["akito","panic_hw"]], bg: "hallway", sfx: "grab", fx: "akito_close" },
-      { s: "akito", t: "어이 안…!", c: [["akito","panic_talk"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_blink" },
+      { s: "akito", t: "어이 안…!", c: [["akito","panic_talk"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_blink", blink: true },
       { s: "akito", t: "괜찮아?!!", c: [["akito","panic_talk"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_pink" },
-      { s: "an", t: "아…엇,어어…", c: [["akito","panic_hw"]], bg: "hallway", fx: "akito_closer_pink" },
+      { s: "an", t: "아…엇,어어…", c: [["akito","panic_hw"]], bg: "hallway", fx: "akito_closer_pink", blink: true },
       { s: "an", t: "괜찮…아..", c: [["akito","panic_hw"]], bg: "hallway", fx: "akito_closer_pink" },
       { s: "an", t: "'어라….? 두근…?'", c: [["akito","panic_hw"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_pink" },
-      { s: "an", t: "'뭐야..심장이…'", c: [["akito","panic_hw"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_pink" },
+      { s: "an", t: "'뭐야..심장이…'", c: [["akito","panic_hw"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_pink", blink: true },
       { s: "an", t: "….!", c: [["akito","panic_hw"]], bg: "hallway", sfx: "heartbeat", fx: "akito_closer_pink", emote: "bang" },
       { s: null, t: "", c: [["akito","panic_hw"],["an","panic"]], bg: "hallway", sfx: "shove", fx: "silence_shove" },
       { s: "an", t: "아…! 괘,괜찮아…!", c: [["akito","sweat"],["an","fluster_hw"]], bg: "hallway", sfx: "heartbeat", fx: "silence_hb" },
@@ -2991,7 +2991,7 @@ function renderCurrentLine() {
   }
   if (blinkElFx) {
     blinkElFx.classList.remove("do-blink");
-    if (line.fx === "akito_closer_blink" || line.fx === "akito_closer_pink") {
+    if (line.blink) {
       void blinkElFx.offsetWidth;
       blinkElFx.classList.add("do-blink");
     }
