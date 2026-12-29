@@ -1765,7 +1765,12 @@ const SCENES = {
     bg: "hallway",
     day: "DAY 1 · 점심시간",
     lines: [
-      { s: "akito", t: "(토우야 루트 대사는 다음에 채워 넣을게요!)", c: [["akito","talk"]], bg: "hallway" }
+      { s: "akito", t: "어이 토우야.", c: [["akito","hand_talk_calm"], ["toya","alert"]], bg: "hallway" },
+      { s: "akito", t: "여기서 뭐하고있어?", c: [["akito","talk"], ["toya","alert"]], bg: "hallway" },
+      { s: "akito", t: "…..그건 뭐야?", c: [["akito","default"], ["toya","alert"]], bg: "hallway" },
+      { s: "toya", t: "아아, 아키토인가.", c: [["akito","default"], ["toya","default"]], bg: "hallway" },
+      { s: "toya", t: "그게… 도서위원 일 때문에 말야.", c: [["akito","default"], ["toya","sweat"]], bg: "hallway" },
+      { s: "toya", t: "저기있는 책들을 다 옮겨야 하거든.", c: [["akito","default"], ["toya","sweat"]], bg: "hallway" }
     ],
     next: "day1_hub"
   },
