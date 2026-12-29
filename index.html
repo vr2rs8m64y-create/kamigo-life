@@ -2693,19 +2693,12 @@ function startRomanticBGM() {
   if (romanticBgmTimer) return;
   try {
     getAudioCtx();
-    // Dreamy rising G-major rom-com piano + music-box melody (G -> D/F# -> Em7 -> Cmaj7)
+    // Warm romantic progression (Fmaj7 -> Em7 -> Dm7 -> Cmaj7), clearly audible on iPhone speakers!
     const chords = [
-      [196.00, 293.66, 392.00, 493.88], // G
-      [185.00, 293.66, 369.99, 440.00], // D/F#
-      [164.81, 246.94, 329.63, 392.00], // Em7
-      [130.81, 261.63, 329.63, 493.88]  // Cmaj7
-    ];
-    // Sparkling lead melody (0 = rest)
-    const melody = [
-      587.33, 0, 659.25, 783.99, 739.99, 0, 659.25, 587.33,
-      659.25, 0, 739.99, 880.00, 783.99, 0, 0,      659.25,
-      493.88, 0, 587.33, 659.25, 783.99, 0, 739.99, 659.25,
-      587.33, 0, 659.25, 523.25, 493.88, 0, 0,      0
+      [349.23, 440.00, 523.25, 659.25],
+      [329.63, 392.00, 493.88, 587.33],
+      [293.66, 349.23, 440.00, 523.25],
+      [261.63, 329.63, 392.00, 493.88]
     ];
     let step = 0;
     const playNote = () => {
@@ -2713,68 +2706,35 @@ function startRomanticBGM() {
         if (typeof soundOn !== "undefined" && !soundOn) return;
         const c = getAudioCtx();
         const now = c.currentTime;
-        const chordIdx = Math.floor(step / 8) % chords.length;
-        const sub = step % 8;
-        const chord = chords[chordIdx];
-
-        // Warm soft piano chord on beat 1 of each bar
-        if (sub === 0) {
-          chord.forEach((f, idx) => {
-            const p = c.createOscillator();
-            const pg = c.createGain();
-            p.type = "sine";
-            p.frequency.setValueAtTime(f, now + idx * 0.04);
-            pg.gain.setValueAtTime(0.0001, now + idx * 0.04);
-            pg.gain.linearRampToValueAtTime(idx === 0 ? 0.075 : 0.042, now + idx * 0.04 + 0.08);
-            pg.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.04 + 2.4);
-            p.connect(pg); pg.connect(c.destination);
-            p.start(now + idx * 0.04); p.stop(now + idx * 0.04 + 2.5);
-          });
+        const chord = chords[Math.floor(step / 4) % chords.length];
+        const freq = chord[step % 4];
+        // Bell/music-box lead note
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.13, now + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+        osc.connect(g); g.connect(c.destination);
+        osc.start(now); osc.stop(now + 1.4);
+        // Warm soft bass pad on beat 1 of each chord
+        if (step % 4 === 0) {
+          const pad = c.createOscillator();
+          const pg = c.createGain();
+          pad.type = "sine";
+          pad.frequency.setValueAtTime(chord[0] / 2, now);
+          pg.gain.setValueAtTime(0.0001, now);
+          pg.gain.linearRampToValueAtTime(0.09, now + 0.12);
+          pg.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
+          pad.connect(pg); pg.connect(c.destination);
+          pad.start(now); pad.stop(now + 2.0);
         }
-
-        // Gentle sparkle accompaniment arp
-        if (sub % 2 === 1) {
-          const af = chord[(Math.floor(sub / 2)) % chord.length] * 2;
-          const ao = c.createOscillator();
-          const ag = c.createGain();
-          ao.type = "triangle";
-          ao.frequency.setValueAtTime(af, now);
-          ag.gain.setValueAtTime(0.0001, now);
-          ag.gain.linearRampToValueAtTime(0.032, now + 0.02);
-          ag.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
-          ao.connect(ag); ag.connect(c.destination);
-          ao.start(now); ao.stop(now + 0.8);
-        }
-
-        // Romantic singable lead melody (sweet chime + slight harmonic shimmer)
-        const mf = melody[step % melody.length];
-        if (mf > 0) {
-          const mo = c.createOscillator();
-          const mg = c.createGain();
-          mo.type = "triangle";
-          mo.frequency.setValueAtTime(mf, now);
-          mg.gain.setValueAtTime(0.0001, now);
-          mg.gain.linearRampToValueAtTime(0.11, now + 0.025);
-          mg.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
-          mo.connect(mg); mg.connect(c.destination);
-          mo.start(now); mo.stop(now + 1.2);
-
-          const sh = c.createOscillator();
-          const sg = c.createGain();
-          sh.type = "sine";
-          sh.frequency.setValueAtTime(mf * 2, now);
-          sg.gain.setValueAtTime(0.0001, now);
-          sg.gain.linearRampToValueAtTime(0.028, now + 0.03);
-          sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
-          sh.connect(sg); sg.connect(c.destination);
-          sh.start(now); sh.stop(now + 0.8);
-        }
-
         step++;
       } catch (e) {}
     };
     playNote();
-    romanticBgmTimer = setInterval(playNote, 360);
+    romanticBgmTimer = setInterval(playNote, 480);
   } catch (e) {}
 }
 function stopRomanticBGM(resumeMain = true) {
@@ -3538,7 +3498,7 @@ function playNote(freq, dur, vol, type="sine") {
   } catch (e) {}
 }
 function startBGM() {
-  if (bgmPlaying) return;
+  if (bgmPlaying || (typeof romanticBgmTimer !== "undefined" && romanticBgmTimer)) return;
   bgmPlaying = true;
   bgmTimer = setInterval(() => {
     if (!soundOn) return;
