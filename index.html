@@ -1525,7 +1525,7 @@ const CHAR_INFO = {
   ena:    { name: "에나",   color: "#b87c55", initial: "에", tag: "누나", emo: { default: "😒", happy: "😊", blush: "😳", angry: "💢" }, imgs: {} },
   minori: { name: "미노리", color: "#f5924f", initial: "미", tag: "후배/응원", emo: { default: "😊", happy: "🌟", blush: "😳", shy: "🥺" }, imgs: {} },
   airi:   { name: "아이리", color: "#eb6f9b", initial: "아", tag: "프로/선배", emo: { default: "😤", happy: "😄", blush: "😳", shy: "🫣" }, imgs: {} },
-  toya:   { name: "토우야", color: "#4d7cfe", initial: "토", tag: "TS · 단짝", emo: { default: "😌", happy: "☺️", blush: "😳", serious: "🧐" }, imgs: { default: "images/toya_standing_default.png", sweat: "images/toya_standing_sweat.png" } },
+  toya:   { name: "토우야", color: "#4d7cfe", initial: "토", tag: "TS · 단짝", emo: { default: "😌", happy: "☺️", blush: "😳", serious: "🧐" }, imgs: { default: "images/toya_standing_default.png", sweat: "images/toya_standing_sweat.png", alert: "images/toya_standing_alert.png" } },
   teacher:{ name: "선생님", color: "#5f7086", initial: "선", tag: "담임", emo: {}, imgs: {} },
   akito_an:{ name: "아키토, 안", color: "#c95b7a", initial: "둘", tag: "동시", emo: {}, imgs: {} },
   math_teacher:{ name: "수학 선생님", color: "#4f7784", initial: "수", tag: "수학", emo: {}, imgs: {} }
@@ -1748,6 +1748,7 @@ const SCENES = {
       { s: null, t: "", c: [["toya","default"]], solo: true, bg: "hallway", sfx: "thud3", fx: "toya_pace" },
       { s: "akito", t: "…토우야잖아.\n쟤 뭐하는거지?", c: [["akito","talk"]], bg: "hallway" },
       { s: null, t: "", c: [["toya","default"]], solo: true, bg: "hallway", sfx: "books_tumble" },
+      { s: "toya", t: "…!", c: [["toya","alert"]], solo: true, bg: "hallway" },
       { s: "toya", t: "…무으…", c: [["toya","sweat"]], solo: true, bg: "hallway", emote: "spring_sweat" },
       { s: "akito", t: "….", c: [["akito","default"]], solo: true, bg: "hallway" }
     ],
