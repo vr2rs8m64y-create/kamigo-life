@@ -1767,7 +1767,7 @@ const SCENES = {
 
   d1_lunch_toya: {
     bg: "hallway",
-    day: "DAY 1 · 점심시간",
+    day: "DAY 1 · 점심~하교 후",
     lines: [
       { s: "akito", t: "어이 토우야.", c: [["akito","hand_talk_calm"], ["toya","alert"]], bg: "hallway" },
       { s: "akito", t: "여기서 뭐하고있어?", c: [["akito","talk"], ["toya","alert"]], bg: "hallway" },
@@ -1779,18 +1779,75 @@ const SCENES = {
       { s: "toya", t: "응… 하하.. 어쩌다 보니 이렇게 돼버렸네.", c: [["akito","wtf_math_sweat"], ["toya","sweat"]], bg: "hallway" },
       { s: "akito", t: "야. 다른녀석들은?", c: [["akito","hand_talk_calm"], ["toya","sweat"]], bg: "hallway" },
       { s: "toya", t: "쿠사나기라면 쇼 연습때문에…", c: [["akito","default"], ["toya","default"]], bg: "hallway" },
-      { s: "toya", t: "그래서 어쩌다보니 혼자 하게 돼버렸네. ㅎㅎ..", c: [["akito","default"], ["toya","sweat"]], bg: "hallway" }
+      { s: "toya", t: "그래서 어쩌다보니 혼자 하게 돼버렸네. ㅎㅎ..", c: [["akito","default"], ["toya","sweat"]], bg: "hallway" },
+      { s: "akito", t: "…하아. 놔둬. 나도 반쯤 들 테니까.", c: [["akito","relief_sweat"], ["toya","alert"]], bg: "hallway" },
+      { s: "toya", t: "어? 괜찮아? 점심시간 얼마 안 남았을 텐데…", c: [["akito","default"], ["toya","alert"]], bg: "hallway" },
+      { s: "akito", t: "어차피 오늘 연습도 취소됐고. 하교 때도 마저 옮기면 되잖아.", c: [["akito","hand_talk_calm"], ["toya","default"]], bg: "hallway" },
+      { s: "toya", t: "…고마워, 아키토. 든든하네.", c: [["akito","smirk"], ["toya","default"]], bg: "hallway" },
+      { s: null, t: "〈하교 시간 · 복도〉", c: [], bg: "hallway", fade: true },
+      { s: "an", t: "아키토! 토우야! 마침 잘 만났다~!", c: [["akito","default"], ["an","happy"]], bg: "hallway" },
+      { s: "an", t: "아침에 말하려던 건데, 셋이 새로 생긴 카페 가자!", c: [["akito","talk"], ["an","happy"]], bg: "hallway" },
+      { s: "toya", t: "아… 미안, 안. 도서위원 일을 마저 끝내야 해서…", c: [["toya","sweat"], ["an","curious"]], bg: "hallway" },
+      { s: "akito", t: "나도 돕기로 했어. 먼저 가.", c: [["akito","hand_talk_calm"], ["an","curious"]], bg: "hallway" },
+      { s: "an", t: "에이~ 아쉽네! 그럼 나 먼저 간다~ 둘 다 수고해!", c: [["akito","default"], ["an","smug_lucky"]], bg: "hallway" },
+      { s: null, t: "안이 손을 흔들며 뛰어갔다. 그리고… 의외로 일은 금방 끝났다.", c: [], bg: "hallway", fade: true },
+      { s: "toya", t: "어라? 둘이 하니까 생각보다 훨씬 빨리 끝났네.", c: [["akito","default"], ["toya","default"]], bg: "hallway" },
+      { s: "akito", t: "당연하지. 가자, 슬슬 해 지겠어.", c: [["akito","smirk"], ["toya","default"]], bg: "hallway" },
+      { s: null, t: "〈하굣길 · 거리〉", c: [], bg: "street", fade: true },
+      { s: "akito", t: "…어이, 토우야. 너 아까 카페, 사실 가고 싶었던 거 아니냐?", c: [["akito","talk"], ["toya","alert"]], bg: "street" },
+      { s: "toya", t: "응? 아냐, 괜찮아. 나중에 다 같이 가면 되지.", c: [["akito","default"], ["toya","default"]], bg: "street" },
+      { s: "toya", t: "……!", c: [["akito","default"], ["toya","alert"]], bg: "street", emote: "bang" },
+      { s: "akito", t: "뭐야, 갑자기 왜 멈춰?", c: [["akito","hand_talk_calm"], ["toya","alert"]], bg: "street" },
+      { s: "toya", t: "저기… 인형 뽑기 기계가 있네.", c: [["akito","default"], ["toya","default"]], bg: "street" },
+      { s: "akito", t: "…하. 너 그거 뽑고 싶냐?", c: [["akito","smirk"], ["toya","sweat"]], bg: "street" },
+      { s: "toya", t: "아, 아니… 그냥 눈길이 가서.", c: [["akito","smirk"], ["toya","sweat"]], bg: "street" },
+      { s: "akito", t: "잠깐 기다려 봐. 동전 여기 있어. 한번 하고 와.", c: [["akito","relief_smile"], ["toya","alert"]], bg: "street" },
+      { s: "toya", t: "…! 고마워, 아키토. 꼭 뽑아 볼게.", c: [["akito","relief_smile"], ["toya","default"]], bg: "street" },
+      { s: null, t: "달칵, 철컥… 툭.", c: [["akito","default"], ["toya","default"]], bg: "street" },
+      { s: "toya", t: "…아키토. 뽑았어.", c: [["akito","smirk"], ["toya","default"]], bg: "street" },
+      { s: "akito", t: "오, 한 번에? 제법인데.", c: [["akito","relief_smile"], ["toya","default"]], bg: "street" },
+      { s: null, t: "작은 인형을 두 손으로 꼭 쥔 토우야의 귀 끝이, 노을보다 조금 더 붉었다.", c: [["akito","relief_smile"], ["toya","default"]], bg: "street" }
     ],
-    next: "day1_hub"
+    next: "day2_hub"
   },
 
   d1_lunch_an: {
-    bg: "class",
-    day: "DAY 1 · 점심시간",
+    bg: "hallway",
+    day: "DAY 1 · 점심~하교 후",
     lines: [
-      { s: "akito", t: "(안 루트 대사는 다음에 채워 넣을게요!)", c: [["akito","talk"]], bg: "class" }
+      { s: "akito", t: "…토우야는, 뭐 이따 도와줄 녀석 오겠지.", c: [["akito","default"]], solo: true, bg: "hallway" },
+      { s: "akito", t: "우선 안 녀석부터 찾아야겠네.", c: [["akito","talk"]], solo: true, bg: "hallway" },
+      { s: null, t: "〈점심시간 내내〉", c: [], bg: "hallway", fade: true },
+      { s: "akito", t: "어이, 잠깐—!", c: [["akito","panic_talk"]], solo: true, bg: "hallway" },
+      { s: "an", t: "우아악—! 아, 아무것도 아냐아아!", c: [["an","blush_fluster"]], solo: true, bg: "hallway", emote: "bang" },
+      { s: "akito", t: "…저 녀석, 방금 또 도망친 거지? 진짜…", c: [["akito","wtf_math_sweat"]], solo: true, bg: "hallway", emote: "angry" },
+      { s: null, t: "결국 점심시간 내내 요리조리 피해 다닌 탓에, 종이 칠 때까지 놓쳐 버렸다.", c: [], bg: "hallway" },
+      { s: null, t: "〈하교 시간 · 교실 앞〉", c: [], bg: "class", fade: true },
+      { s: "an", t: "하아… 이젠 그만 피해야지…!", c: [["an","crying_waah"]], solo: true, bg: "class" },
+      { s: "an", t: "아침 일도 있고, 박스도 두고 도망쳤고… 제대로 사과해야 해.", c: [["an","doomed"]], solo: true, bg: "class" },
+      { s: null, t: "드르륵— 교실 문을 여는 순간.", c: [], bg: "hallway", fade: true },
+      { s: "akito", t: "…어이, 이제야 잡았네.", c: [["akito","smirk"]], solo: true, bg: "hallway" },
+      { s: "an", t: "히익…!! 아, 아키토…?! 왜 여기에…!", c: [["akito","smirk"], ["an","shock_hw"]], bg: "hallway", emote: "bang" },
+      { s: "akito", t: "점심 내내 잘도 도망다녔지?", c: [["akito","hand_talk_calm"], ["an","blush_fluster"]], bg: "hallway" },
+      { s: "an", t: "아, 아니 그건…! 박스 냅두고 가서 미안해애…!", c: [["akito","default"], ["an","blush_fluster"]], bg: "hallway" },
+      { s: "akito", t: "됐어. 그건 내가 다 옮겼으니까.", c: [["akito","relief_sweat"], ["an","curious"]], bg: "hallway" },
+      { s: "akito", t: "그보다… 아침에 하려던 말, 뭐였어?", c: [["akito","hand_talk_calm"], ["an","curious"]], bg: "hallway" },
+      { s: "an", t: "아! 맞아!!", c: [["akito","default"], ["an","happy"]], bg: "hallway", emote: "bang" },
+      { s: "an", t: "새로 생긴 카페가 있거든! 아키토랑 토우야랑 셋이 가자고 하려던 거였어!", c: [["akito","default"], ["an","happy"]], bg: "hallway" },
+      { s: "akito", t: "아, 그래? 잠깐, 토우야한테 연락해 볼게.", c: [["akito","talk"], ["an","curious"]], bg: "hallway" },
+      { s: "akito", t: "…도서위원 일 때문에 오늘은 못 온대.", c: [["akito","default"], ["an","curious"]], bg: "hallway" },
+      { s: "an", t: "어? 그럼… 우리 둘만 가게 되는 건가?", c: [["akito","default"], ["an","blush_fluster"]], bg: "hallway" },
+      { s: "an", t: "뭐, 딱히 둘이 가도 상관없고…!", c: [["akito","smirk"], ["an","smug_lucky"]], bg: "hallway" },
+      { s: "akito", t: "그럼 가자. 도망친 박스값으로 디저트 하나 사.", c: [["akito","smirk"], ["an","panic"]], bg: "hallway" },
+      { s: "an", t: "에엣?! 치사해!! 좋아, 가자고!", c: [["akito","relief_smile"], ["an","happy"]], bg: "hallway" },
+      { s: null, t: "〈역 앞 · 새로 생긴 카페〉", c: [], bg: "cafe", fade: true },
+      { s: "an", t: "와아, 여기 진짜 예쁘다! 아키토, 이거 한 입 먹어 볼래?", c: [["akito","default"], ["an","happy"]], bg: "cafe" },
+      { s: "akito", t: "…달기만 한 거 아니냐?", c: [["akito","hand_talk_calm"], ["an","smug_lucky"]], bg: "cafe" },
+      { s: "an", t: "에이~ 그냥 먹어 봐! 자, 아~!", c: [["akito","sweat"], ["an","happy"]], bg: "cafe" },
+      { s: "akito", t: "하아… 알았으니까 좀 떨어져.", c: [["akito","relief_sweat"], ["an","blush_fluster"]], bg: "cafe" },
+      { s: null, t: "괜히 시선만 피하면서도, 달달한 디저트가 나쁘지 않았던 하루였다.", c: [["akito","relief_smile"], ["an","happy"]], bg: "cafe" }
     ],
-    next: "day1_hub"
+    next: "day2_hub"
   },
 
   d1_math_silent: {
