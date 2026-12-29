@@ -1710,7 +1710,7 @@ const SCENES = {
       { s: "akito", t: "어,어이 안…!", c: [["akito","panic_talk"]], bg: "hallway", fx: "after_run" },
       { s: "akito", t: "….", c: [["akito","sweat"]], bg: "hallway", fx: "after_run" },
       { s: "akito", t: "안녀석…! 박스를 다 두고…!", c: [["akito","wtf_math"]], bg: "hallway", fx: "after_run", emote: "angry" },
-      { s: null, t: "", c: [], bg: "class", fade: true, sfx: "bell_closing", banner: "그렇게 오전 수업이 다 지나가고, 점심시간." },
+      { s: null, t: "", c: [], bg: "class", fade: true, sfx: "bell_closing", banner: "그렇게 오늘 수업이 다 끝나고, 방과 후." },
       { s: "akito", t: "하아…", c: [["akito","sweat"]], bg: "class" },
       { s: "akito", t: "안녀석 도망이나가고..", c: [["akito","wtf_math"]], bg: "class" },
       { s: "akito", t: "결국 내가 혼자 다 옮겼잖아…!", c: [["akito","wtf_math"]], bg: "class", emote: "angry" },
@@ -1735,7 +1735,7 @@ const SCENES = {
 
   d1_lunch_after_fb: {
     bg: "class",
-    day: "DAY 1 · 점심시간",
+    day: "DAY 1 · 방과 후",
     flashback: false,
     lines: [
       { s: "akito", t: "….가봐야겠네.", c: [["akito","talk"]], bg: "class", fade: true }
@@ -1745,7 +1745,7 @@ const SCENES = {
 
   d1_lunch_hall: {
     bg: "hallway",
-    day: "DAY 1 · 점심시간",
+    day: "DAY 1 · 방과 후",
     lines: [
       { s: null, t: "", c: [["akito","default"]], solo: true, bg: "hallway", fade: true, sfx: "walk_steps", fx: "akito_walk_steps" },
       { s: "akito", t: "응…?", c: [["akito","default"]], solo: true, bg: "hallway", emote: "q" },
@@ -1767,7 +1767,7 @@ const SCENES = {
 
   d1_lunch_toya: {
     bg: "hallway",
-    day: "DAY 1 · 점심~하교 후",
+    day: "DAY 1 · 방과 후",
     lines: [
       { s: "akito", t: "어이 토우야.", c: [["akito","hand_talk_calm"], ["toya","alert"]], bg: "hallway" },
       { s: "akito", t: "여기서 뭐하고있어?", c: [["akito","talk"], ["toya","alert"]], bg: "hallway" },
@@ -1777,14 +1777,16 @@ const SCENES = {
       { s: "toya", t: "저기있는 책들을 다 옮겨야 하거든.", c: [["akito","default"], ["toya","sweat"]], bg: "hallway" },
       { s: "akito", t: "하..?! 저걸 다..?", c: [["akito","wtf_math"], ["toya","sweat"]], bg: "hallway" },
       { s: "toya", t: "응… 하하.. 어쩌다 보니 이렇게 돼버렸네.", c: [["akito","wtf_math_sweat"], ["toya","awkward_smile"]], bg: "hallway" },
-      { s: "akito", t: "…하아. 놔둬. 나도 반쯤 들 테니까.", c: [["akito","relief_sweat"], ["toya","alert"]], bg: "hallway" },
-      { s: "toya", t: "어? 괜찮아? 점심시간 얼마 안 남았을 텐데…", c: [["akito","default"], ["toya","alert"]], bg: "hallway" },
-      { s: "akito", t: "어차피 오늘 연습도 취소됐고. 하교 때도 마저 옮기면 되잖아.", c: [["akito","hand_talk_calm"], ["toya","default"]], bg: "hallway" },
-      { s: "toya", t: "…고마워, 아키토. 든든하네.", c: [["akito","smirk"], ["toya","smile"]], bg: "hallway" },
-      { s: null, t: "〈하교 시간 · 복도〉", c: [], bg: "hallway", fade: true },
       { s: "akito", t: "야. 다른녀석들은?", c: [["akito","hand_talk_calm"], ["toya","sweat"]], bg: "hallway" },
       { s: "toya", t: "쿠사나기라면 쇼 일정때문에…", c: [["akito","default"], ["toya","default"]], bg: "hallway" },
-      { s: "toya", t: "그래서 어쩌다보니 혼자 하게 돼버렸네. ㅎㅎ..", c: [["akito","default"], ["toya","awkward_smile"]], bg: "hallway" },
+      { s: "toya", t: "그리고 다른 사람들도 바빠보여서…", c: [["akito","default"], ["toya","sweat"]], bg: "hallway" },
+      { s: "akito", t: "하, 그래서 너 혼자 저걸 다 하겠다고?", c: [["akito","wtf_math"], ["toya","sweat"]], bg: "hallway" },
+      { s: "toya", t: "하하…", c: [["akito","wtf_math_sweat"], ["toya","awkward_smile"]], bg: "hallway" },
+      { s: "toya", t: "그렇게 돼버렸네…", c: [["akito","wtf_math_sweat"], ["toya","sweat"]], bg: "hallway" },
+      { s: "akito", t: "…하아. 놔둬. 나도 들 테니까.", c: [["akito","relief_sweat"], ["toya","alert"]], bg: "hallway" },
+      { s: "toya", t: "어? 괜찮아? 집에 갈 시간 됐을 텐데…", c: [["akito","default"], ["toya","alert"]], bg: "hallway" },
+      { s: "akito", t: "어차피 오늘 연습도 취소됐고. 금방 끝내자.", c: [["akito","hand_talk_calm"], ["toya","default"]], bg: "hallway" },
+      { s: "toya", t: "…고마워, 아키토. 든든하네.", c: [["akito","smirk"], ["toya","smile"]], bg: "hallway" },
       { s: "an", t: "아키토! 토우야! 마침 잘 만났다~!", c: [["akito","default"], ["an","happy"]], bg: "hallway" },
       { s: "an", t: "아침에 말하려던 건데, 셋이 새로 생긴 카페 가자!", c: [["akito","talk"], ["an","happy"]], bg: "hallway" },
       { s: "toya", t: "아… 미안, 시라이시. 도서위원 일을 마저 끝내야 해서…", c: [["toya","awkward_smile"], ["an","curious"]], bg: "hallway" },
@@ -1813,22 +1815,17 @@ const SCENES = {
 
   d1_lunch_an: {
     bg: "hallway",
-    day: "DAY 1 · 점심~하교 후",
+    day: "DAY 1 · 방과 후",
     lines: [
       { s: "akito", t: "…토우야는, 뭐 이따 도와줄 녀석 오겠지.", c: [["akito","default"]], solo: true, bg: "hallway" },
       { s: "akito", t: "우선 안 녀석부터 찾아야겠네.", c: [["akito","talk"]], solo: true, bg: "hallway" },
-      { s: null, t: "〈점심시간 내내〉", c: [], bg: "hallway", fade: true },
-      { s: "akito", t: "어이, 잠깐—!", c: [["akito","panic_talk"]], solo: true, bg: "hallway" },
-      { s: "an", t: "우아악—! 아, 아무것도 아냐아아!", c: [["an","blush_fluster"]], solo: true, bg: "hallway", emote: "bang" },
-      { s: "akito", t: "…저 녀석, 방금 또 도망친 거지? 진짜…", c: [["akito","wtf_math_sweat"]], solo: true, bg: "hallway", emote: "angry" },
-      { s: null, t: "결국 점심시간 내내 요리조리 피해 다닌 탓에, 종이 칠 때까지 놓쳐 버렸다.", c: [], bg: "hallway" },
-      { s: null, t: "〈하교 시간 · 교실 앞〉", c: [], bg: "class", fade: true },
-      { s: "an", t: "하아… 이젠 그만 피해야지…!", c: [["an","crying_waah"]], solo: true, bg: "class" },
-      { s: "an", t: "아침 일도 있고, 박스도 두고 도망쳤고… 제대로 사과해야 해.", c: [["an","doomed"]], solo: true, bg: "class" },
+      { s: null, t: "〈조금 전 · 교실 안〉", c: [], bg: "class", fade: true },
+      { s: "an", t: "하아… 오늘 내내 피해 다녔네…", c: [["an","crying_waah"]], solo: true, bg: "class" },
+      { s: "an", t: "이제 그만 피해야지…! 아침 일도 있고, 박스도 두고 도망쳤고… 제대로 사과해야 해.", c: [["an","doomed"]], solo: true, bg: "class" },
       { s: null, t: "드르륵— 교실 문을 여는 순간.", c: [], bg: "hallway", fade: true },
       { s: "akito", t: "…어이, 이제야 잡았네.", c: [["akito","smirk"]], solo: true, bg: "hallway" },
       { s: "an", t: "히익…!! 아, 아키토…?! 왜 여기에…!", c: [["akito","smirk"], ["an","shock_hw"]], bg: "hallway", emote: "bang" },
-      { s: "akito", t: "점심 내내 잘도 도망다녔지?", c: [["akito","hand_talk_calm"], ["an","blush_fluster"]], bg: "hallway" },
+      { s: "akito", t: "하루 종일 잘도 도망다녔지?", c: [["akito","hand_talk_calm"], ["an","blush_fluster"]], bg: "hallway" },
       { s: "an", t: "아, 아니 그건…! 박스 냅두고 가서 미안해애…!", c: [["akito","default"], ["an","blush_fluster"]], bg: "hallway" },
       { s: "akito", t: "됐어. 그건 내가 다 옮겼으니까.", c: [["akito","relief_sweat"], ["an","curious"]], bg: "hallway" },
       { s: "akito", t: "그보다… 아침에 하려던 말, 뭐였어?", c: [["akito","hand_talk_calm"], ["an","curious"]], bg: "hallway" },
@@ -1858,7 +1855,7 @@ const SCENES = {
       { s: "an", t: "에에~?! 왜 저만요오~!!", c: [["akito","sweat"],["an","crying_waah"]], bg: "class", emote: "bang_angry" },
       { s: null, t: "", c: [], bg: "class", sfx: "door" },
       { s: "akito", t: "…후우. 다행이다, 안 들켰네.", c: [["akito","relief_sweat"]], bg: "class" },
-      { s: null, t: "", c: [], bg: "class", fade: true, sfx: "bell_closing", banner: "그렇게 오전 수업이 다 지나가고, 점심시간." },
+      { s: null, t: "", c: [], bg: "class", fade: true, sfx: "bell_closing", banner: "그렇게 오늘 수업이 다 끝나고, 방과 후." },
       { s: "akito", t: "아 맞다 아까…", c: [["akito","talk"]], bg: "class" }
     ],
     next: "d1_lunch_fb"
@@ -2696,12 +2693,19 @@ function startRomanticBGM() {
   if (romanticBgmTimer) return;
   try {
     getAudioCtx();
-    // Warm romantic progression (Fmaj7 -> Em7 -> Dm7 -> Cmaj7), clearly audible on iPhone speakers!
+    // Dreamy rising G-major rom-com piano + music-box melody (G -> D/F# -> Em7 -> Cmaj7)
     const chords = [
-      [349.23, 440.00, 523.25, 659.25],
-      [329.63, 392.00, 493.88, 587.33],
-      [293.66, 349.23, 440.00, 523.25],
-      [261.63, 329.63, 392.00, 493.88]
+      [196.00, 293.66, 392.00, 493.88], // G
+      [185.00, 293.66, 369.99, 440.00], // D/F#
+      [164.81, 246.94, 329.63, 392.00], // Em7
+      [130.81, 261.63, 329.63, 493.88]  // Cmaj7
+    ];
+    // Sparkling lead melody (0 = rest)
+    const melody = [
+      587.33, 0, 659.25, 783.99, 739.99, 0, 659.25, 587.33,
+      659.25, 0, 739.99, 880.00, 783.99, 0, 0,      659.25,
+      493.88, 0, 587.33, 659.25, 783.99, 0, 739.99, 659.25,
+      587.33, 0, 659.25, 523.25, 493.88, 0, 0,      0
     ];
     let step = 0;
     const playNote = () => {
@@ -2709,35 +2713,68 @@ function startRomanticBGM() {
         if (typeof soundOn !== "undefined" && !soundOn) return;
         const c = getAudioCtx();
         const now = c.currentTime;
-        const chord = chords[Math.floor(step / 4) % chords.length];
-        const freq = chord[step % 4];
-        // Bell/music-box lead note
-        const osc = c.createOscillator();
-        const g = c.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now);
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(0.13, now + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
-        osc.connect(g); g.connect(c.destination);
-        osc.start(now); osc.stop(now + 1.4);
-        // Warm soft bass pad on beat 1 of each chord
-        if (step % 4 === 0) {
-          const pad = c.createOscillator();
-          const pg = c.createGain();
-          pad.type = "sine";
-          pad.frequency.setValueAtTime(chord[0] / 2, now);
-          pg.gain.setValueAtTime(0.0001, now);
-          pg.gain.linearRampToValueAtTime(0.09, now + 0.12);
-          pg.gain.exponentialRampToValueAtTime(0.0001, now + 1.9);
-          pad.connect(pg); pg.connect(c.destination);
-          pad.start(now); pad.stop(now + 2.0);
+        const chordIdx = Math.floor(step / 8) % chords.length;
+        const sub = step % 8;
+        const chord = chords[chordIdx];
+
+        // Warm soft piano chord on beat 1 of each bar
+        if (sub === 0) {
+          chord.forEach((f, idx) => {
+            const p = c.createOscillator();
+            const pg = c.createGain();
+            p.type = "sine";
+            p.frequency.setValueAtTime(f, now + idx * 0.04);
+            pg.gain.setValueAtTime(0.0001, now + idx * 0.04);
+            pg.gain.linearRampToValueAtTime(idx === 0 ? 0.075 : 0.042, now + idx * 0.04 + 0.08);
+            pg.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.04 + 2.4);
+            p.connect(pg); pg.connect(c.destination);
+            p.start(now + idx * 0.04); p.stop(now + idx * 0.04 + 2.5);
+          });
         }
+
+        // Gentle sparkle accompaniment arp
+        if (sub % 2 === 1) {
+          const af = chord[(Math.floor(sub / 2)) % chord.length] * 2;
+          const ao = c.createOscillator();
+          const ag = c.createGain();
+          ao.type = "triangle";
+          ao.frequency.setValueAtTime(af, now);
+          ag.gain.setValueAtTime(0.0001, now);
+          ag.gain.linearRampToValueAtTime(0.032, now + 0.02);
+          ag.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+          ao.connect(ag); ag.connect(c.destination);
+          ao.start(now); ao.stop(now + 0.8);
+        }
+
+        // Romantic singable lead melody (sweet chime + slight harmonic shimmer)
+        const mf = melody[step % melody.length];
+        if (mf > 0) {
+          const mo = c.createOscillator();
+          const mg = c.createGain();
+          mo.type = "triangle";
+          mo.frequency.setValueAtTime(mf, now);
+          mg.gain.setValueAtTime(0.0001, now);
+          mg.gain.linearRampToValueAtTime(0.11, now + 0.025);
+          mg.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+          mo.connect(mg); mg.connect(c.destination);
+          mo.start(now); mo.stop(now + 1.2);
+
+          const sh = c.createOscillator();
+          const sg = c.createGain();
+          sh.type = "sine";
+          sh.frequency.setValueAtTime(mf * 2, now);
+          sg.gain.setValueAtTime(0.0001, now);
+          sg.gain.linearRampToValueAtTime(0.028, now + 0.03);
+          sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+          sh.connect(sg); sg.connect(c.destination);
+          sh.start(now); sh.stop(now + 0.8);
+        }
+
         step++;
       } catch (e) {}
     };
     playNote();
-    romanticBgmTimer = setInterval(playNote, 480);
+    romanticBgmTimer = setInterval(playNote, 360);
   } catch (e) {}
 }
 function stopRomanticBGM(resumeMain = true) {
