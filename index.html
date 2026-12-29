@@ -1836,13 +1836,19 @@ const SCENES = {
       { s: "an", t: "아! 맞아!!", c: [["akito","default"], ["an","happy"]], bg: "hallway", emote: "bang" },
       { s: "an", t: "아침에 말하려던건데, 셋이서 새로 생긴 카페가자~!", c: [["akito","default"], ["an","happy"]], bg: "hallway" },
       { s: "an", t: "엄~~청 맛있대~! 그리고 오픈기념으로 할인도 한다해서어~!", c: [["akito","default"], ["an","smug_lucky"]], bg: "hallway" },
-      { s: "akito", t: "아, 그래? 잠깐, 토우야한테 물어볼게.", c: [["akito","talk"], ["an","curious"]], bg: "hallway" },
-      { s: "akito", t: "….", c: [["akito","default"], ["an","curious"]], bg: "hallway" },
-      { s: "akito", t: "아, 도서위원 일 때문에 못온대.", c: [["akito","default"], ["an","curious"]], bg: "hallway" },
-      { s: "an", t: "어? 그럼… 우리 둘만 가게 되는 건가?", c: [["akito","default"], ["an","blush_fluster"]], bg: "hallway" },
-      { s: "an", t: "뭐, 딱히 둘이 가도 상관없고…!", c: [["akito","smirk"], ["an","smug_lucky"]], bg: "hallway" },
-      { s: "akito", t: "그럼 가자. 도망친 박스값으로 디저트 하나 사.", c: [["akito","smirk"], ["an","panic"]], bg: "hallway" },
-      { s: "an", t: "에엣?! 치사해!! 좋아, 가자고!", c: [["akito","relief_smile"], ["an","happy"]], bg: "hallway" },
+      { s: "akito", t: "카페?", c: [["akito","default"], ["an","curious"]], bg: "hallway" },
+      { s: "akito", t: "아, 지금 토우야한테 물어볼게.", c: [["akito","talk"], ["an","curious"]], bg: "hallway" },
+      { s: "akito", t: "….", c: [["akito","default"], ["an","curious"]], bg: "hallway", sfx: "typing" },
+      { s: "akito", t: "….", c: [["akito","default"], ["an","curious"]], bg: "hallway", sfx: "msg_ding" },
+      { s: "akito", t: "아, 토우야는 도서위원 일 때문에 못 온대.", c: [["akito","talk"], ["an","curious"]], bg: "hallway" },
+      { s: "an", t: "아 그래…?! 그럼 어쩌지이…", c: [["akito","default"], ["an","panic"]], bg: "hallway" },
+      { s: "akito", t: "뭘. 둘이가면 되지.", c: [["akito","smirk"], ["an","curious"]], bg: "hallway" },
+      { s: "an", t: "….엣. 두,둘이…?!", c: [["akito","smirk"], ["an","shock_hw"]], bg: "hallway", emote: "bang" },
+      { s: "akito", t: "…?", c: [["akito","default"], ["an","blush_fluster"]], bg: "hallway", emote: "q" },
+      { s: "akito", t: "왜. 불만 있냐?", c: [["akito","hand_talk_calm"], ["an","blush_fluster"]], bg: "hallway" },
+      { s: "an", t: "….!", c: [["akito","default"], ["an","blush_fluster"]], bg: "hallway", emote: "bang" },
+      { s: "an", t: "아,아니…! 어,없지이..!", c: [["akito","smirk"], ["an","blush_fluster"]], bg: "hallway" },
+      { s: "akito", t: "그래? 그럼 가자. 어딘데.", c: [["akito","relief_smile"], ["an","happy"]], bg: "hallway" },
       { s: null, t: "〈역 앞 · 새로 생긴 카페〉", c: [], bg: "cafe", fade: true },
       { s: "an", t: "와아, 여기 진짜 예쁘다! 아키토, 이거 한 입 먹어 볼래?", c: [["akito","default"], ["an","happy"]], bg: "cafe" },
       { s: "akito", t: "…달기만 한 거 아니냐?", c: [["akito","hand_talk_calm"], ["an","smug_lucky"]], bg: "cafe" },
@@ -2694,6 +2700,48 @@ function pauseMainBGM() {
 }
 
 let romanticBgmTimer = null;
+function playTypingSFX() {
+  try {
+    const c = getAudioCtx();
+    const now = c.currentTime;
+    // Soft smartphone typing taps (7 light clicks)
+    const offsets = [0.00, 0.11, 0.21, 0.34, 0.45, 0.56, 0.70];
+    offsets.forEach((dt, idx) => {
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(1100 + (idx % 3) * 140, now + dt);
+      o.frequency.exponentialRampToValueAtTime(420, now + dt + 0.035);
+      g.gain.setValueAtTime(0.0001, now + dt);
+      g.gain.linearRampToValueAtTime(0.09, now + dt + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dt + 0.045);
+      o.connect(g); g.connect(c.destination);
+      o.start(now + dt); o.stop(now + dt + 0.05);
+    });
+  } catch (e) {}
+}
+function playMsgDingSFX() {
+  try {
+    const c = getAudioCtx();
+    const now = c.currentTime;
+    // Classic bright two-tone 띠롱! notification chime
+    const notes = [
+      { f: 987.77, t: 0.00, d: 0.18 }, // B5
+      { f: 1318.51, t: 0.09, d: 0.38 } // E6
+    ];
+    notes.forEach(n => {
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(n.f, now + n.t);
+      g.gain.setValueAtTime(0.0001, now + n.t);
+      g.gain.linearRampToValueAtTime(0.14, now + n.t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+      o.connect(g); g.connect(c.destination);
+      o.start(now + n.t); o.stop(now + n.t + n.d + 0.02);
+    });
+  } catch (e) {}
+}
 function startRomanticBGM() {
   pauseMainBGM();
   if (romanticBgmTimer) return;
@@ -3068,6 +3116,8 @@ function renderCurrentLine() {
   const tpBanner = document.getElementById("timepass-banner");
   if (tpBanner) { tpBanner.style.display = "none"; tpBanner.textContent = "— 잠시 후 —"; }
   if (line.bgm === "romantic") startRomanticBGM();
+  if (line.sfx === "typing") playTypingSFX();
+  if (line.sfx === "msg_ding") playMsgDingSFX();
   if (line.sfx === "heartbeat") playHeartbeatSFX();
   if (line.sfx === "heartbeat_loud") playHeartbeatLoudSFX();
   if (line.sfx === "surprise_hb") playSurpriseHeartbeatSFX();
