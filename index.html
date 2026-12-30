@@ -1572,7 +1572,7 @@ const CHAR_INFO = {
   ena:    { name: "에나",   color: "#b87c55", initial: "에", tag: "누나", emo: { default: "😒", happy: "😊", blush: "😳", angry: "💢" }, imgs: {} },
   minori: { name: "미노리", color: "#f5924f", initial: "미", tag: "후배/응원", emo: { default: "😊", happy: "🌟", blush: "😳", shy: "🥺" }, imgs: {} },
   airi:   { name: "아이리", color: "#eb6f9b", initial: "아", tag: "프로/선배", emo: { default: "😤", happy: "😄", blush: "😳", shy: "🫣" }, imgs: {} },
-  toya:   { name: "토우야", color: "#4d7cfe", initial: "토", tag: "TS · 단짝", emo: { default: "😌", happy: "☺️", blush: "😳", serious: "🧐" }, imgs: { default: "images/toya_standing_default.png", sweat: "images/toya_standing_sweat.png", alert: "images/toya_standing_alert.png", smile: "images/toya_standing_smile.png", sweat_talk: "images/toya_standing_sweat_talk.png", oh: "images/toya_standing_oh.png", sweat_smile: "images/toya_standing_sweat_smile.png" } },
+  toya:   { name: "토우야", color: "#4d7cfe", initial: "토", tag: "TS · 단짝", emo: { default: "😌", happy: "☺️", blush: "😳", serious: "🧐" }, imgs: { default: "images/toya_standing_default.png", sweat: "images/toya_standing_sweat.png", alert: "images/toya_standing_alert.png", smile: "images/toya_standing_smile.png", sweat_talk: "images/toya_standing_sweat_talk.png", oh: "images/toya_standing_oh.png", sweat_smile: "images/toya_standing_sweat_smile.png", blush_smile: "images/toya_standing_blush_smile.png" } },
   teacher:{ name: "선생님", color: "#5f7086", initial: "선", tag: "담임", emo: {}, imgs: {} },
   akito_an:{ name: "아키토, 안", color: "#c95b7a", initial: "둘", tag: "동시", emo: {}, imgs: {} },
   math_teacher:{ name: "수학 선생님", color: "#4f7784", initial: "수", tag: "수학", emo: {}, imgs: {} }
@@ -1863,7 +1863,7 @@ const SCENES = {
       { s: "akito", t: "자, 그럼 가자.", c: [["akito","default"], ["toya","smile"]], bg: "street" },
       { s: "toya", t: "응 아키토…!", c: [["akito","default"], ["toya","smile"]], bg: "street" },
       { s: null, t: "", c: [["akito","default"], ["toya","smile"]], bg: "street", sfx: "walk_together" },
-      { s: null, t: "커다란 인형을 두 손으로 꼭 쥔 토우야의 귀 끝이, 노을보다 조금 더 붉었다.", c: [["toya","smile"]], solo: true, bg: "street" }
+      { s: null, t: "커다란 인형을 두 손으로 꼭 쥔 토우야의 귀 끝이, 노을보다 조금 더 붉었다.", c: [["toya","blush_smile"]], solo: true, bg: "street" }
     ],
     next: "day2_hub"
   },
