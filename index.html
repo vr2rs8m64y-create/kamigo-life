@@ -1831,19 +1831,19 @@ const SCENES = {
       { s: "akito", t: "어차피 오늘 연습도 취소됐고. 금방 끝내자. 어디부터 옮기면 돼?", c: [["akito","hand_talk_calm"], ["toya","default"]], bg: "hallway" },
       { s: "toya", t: "…후훗. 고마워 아키토. 든든하네.", c: [["akito","default"], ["toya","smile"]], bg: "hallway" },
       { s: "an", t: "아키토! 토우야! 마침 잘 만났다~!", c: [["akito","default"], ["toya","default"], ["an","happy"]], bg: "hallway" },
-      { s: "an", t: "아침에 말하려던건데, 셋이서 아이스크림집 가지 않을래?!", c: [["akito","talk"], ["toya","default"], ["an","happy"]], bg: "hallway" },
+      { s: "an", t: "아침에 말하려던건데, 셋이서 아이스크림집 가지 않을래?!", c: [["akito","default"], ["toya","default"], ["an","happy"]], bg: "hallway" },
       { s: "an", t: "곧 크리스마스라서 할인한대! 그리구…!", c: [["akito","default"], ["toya","default"], ["an","happy"]], bg: "hallway" },
       { s: "an", t: "럼레이즌이 엄~~청 맛있대~!", c: [["akito","default"], ["toya","default"], ["an","smug_lucky"]], bg: "hallway" },
       { s: "toya", t: "아… 미안, 시라이시. 도서위원 일을 마저 끝내야 해서…", c: [["akito","default"], ["toya","awkward_smile"], ["an","curious"]], bg: "hallway" },
-      { s: "akito", t: "나도 돕기로 했어. 먼저 가.", c: [["akito","hand_talk_calm"], ["toya","awkward_smile"], ["an","curious"]], bg: "hallway" },
-      { s: "an", t: "아 그래? 나도 도와줄까~?!", c: [["akito","default"], ["toya","default"], ["an","happy"]], bg: "hallway" },
+      { s: "akito", t: "나도 돕기로 했어. 먼저 가.", c: [["akito","hand_talk_calm"], ["toya","awkward_smile"], ["an","shock_hw"]], bg: "hallway" },
+      { s: "an", t: "아 그래? 나도 도와줄까~?!", c: [["akito","default"], ["toya","default"], ["an","default"]], bg: "hallway" },
       { s: "akito", t: "됐어. 둘이 할게.", c: [["akito","default"], ["toya","default"], ["an","curious"]], bg: "hallway" },
-      { s: "an", t: "그래? 그럼 나 먼저 간다~!", c: [["akito","default"], ["toya","default"], ["an","smug_lucky"]], bg: "hallway" },
+      { s: "an", t: "그래? 그럼 나 먼저 간다~!", c: [["akito","default"], ["toya","default"], ["an","curious"]], clickSwap: [["an","default"]], bg: "hallway" },
       { s: null, t: "", c: [["akito","default"], ["toya","default"]], bg: "hallway", sfx: "an_leave_fade" },
       { s: null, t: "", c: [["akito","default"], ["toya","default"]], bg: "hallway", sfx: "carry_books", fx: "carry_books_bob" },
       { s: null, t: "", c: [], bg: "hallway", fade: true, sfx: "time_pass_silent", fx: "dusk_time_pass" },
       { s: "akito", t: "후우. 이제 다 한거지?", c: [["akito","relief_sweat"], ["toya","default"]], bg: "hallway" },
-      { s: "toya", t: "응, 아키토. 둘이 하니까 생각보다 훨씬 빨리 끝났네. 고마워.", c: [["akito","default"], ["toya","smile"]], bg: "hallway" },
+      { s: "toya", t: "응, 아키토. 둘이 하니까 생각보다 훨씬 빨리 끝났네. 고마워.", c: [["akito","relief_sweat"], ["toya","smile"]], bg: "hallway" },
       { s: "akito", t: "뭘 이정도가지고, 슬슬 해 지겠어. 가자 토우야.", c: [["akito","default"], ["toya","smile"]], bg: "hallway" },
       { s: null, t: "〈하굣길 · 거리〉", c: [], bg: "street", fade: true },
       { s: "toya", t: "…아키토, 오늘은 고마웠어.", c: [["akito","default"], ["toya","smile"]], bg: "street" },
@@ -2965,17 +2965,33 @@ function playCarryBooksSFX() {
     if (!ctx) return;
     if (ctx.state === "suspended") ctx.resume();
     const now = ctx.currentTime;
-    [0.0, 0.36, 0.72, 1.08, 1.44].forEach((dt, i) => {
+    // Heavy "쿵!" book-stack thud sound (two crisp low impacts + muted paper noise)
+    [0.0, 0.58, 1.16].forEach((dt) => {
       const t = now + dt;
       const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "sine";
-      o.frequency.setValueAtTime(115 + (i % 2) * 20, t);
-      o.frequency.exponentialRampToValueAtTime(48, t + 0.11);
+      o.type = "triangle";
+      o.frequency.setValueAtTime(135, t);
+      o.frequency.exponentialRampToValueAtTime(34, t + 0.22);
       g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(0.22, t + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      g.gain.linearRampToValueAtTime(0.55, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
       o.connect(g); g.connect(ctx.destination);
-      o.start(t); o.stop(t + 0.15);
+      o.start(t); o.stop(t + 0.30);
+
+      const bufSize = Math.floor(ctx.sampleRate * 0.14);
+      const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let k = 0; k < bufSize; k++) data[k] = (Math.random() * 2 - 1) * Math.exp(-k / (bufSize * 0.25));
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const flt = ctx.createBiquadFilter();
+      flt.type = "lowpass";
+      flt.frequency.setValueAtTime(420, t);
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.32, t);
+      ng.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      src.connect(flt); flt.connect(ng); ng.connect(ctx.destination);
+      src.start(t); src.stop(t + 0.15);
     });
   } catch (e) {}
 }
@@ -3250,6 +3266,7 @@ function scheduleSfxAdvance(ms) {
 }
 function renderCurrentLine() {
   clearSfxAdvanceTimer();
+  window.__clickSwapDone = false;
   document.getElementById("fx-layer").style.display = "block";
   const scene = SCENES[state.sceneId];
   if (!scene) return;
@@ -3627,6 +3644,15 @@ dialogueBox.onclick = () => {
     dialogueText.textContent = fullLineText;
     isTyping = false;
     nextArrow.style.display = "block";
+    return;
+  }
+  const curLineSwap = SCENES[state.sceneId] && SCENES[state.sceneId].lines[state.lineIdx];
+  if (curLineSwap && curLineSwap.clickSwap && !window.__clickSwapDone) {
+    window.__clickSwapDone = true;
+    curLineSwap.clickSwap.forEach(([ch, ex]) => {
+      const img = document.querySelector(`.char-slot[data-char="${ch}"] img`);
+      if (img && CHAR_INFO[ch] && CHAR_INFO[ch].imgs[ex]) img.src = CHAR_INFO[ch].imgs[ex];
+    });
     return;
   }
   state.lineIdx++;
