@@ -1112,6 +1112,29 @@
   .char-shake-tiny {
     animation: charShakeTiny 0.34s ease-in-out 1 !important;
   }
+  @keyframes carryBobA {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-1.2cqi); }
+    50% { transform: translateY(0.4cqi); }
+    75% { transform: translateY(-1.0cqi); }
+  }
+  @keyframes carryBobB {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(0.4cqi); }
+    50% { transform: translateY(-1.2cqi); }
+    75% { transform: translateY(0.2cqi); }
+  }
+  .char-carry-bob-a { animation: carryBobA 1.8s ease-in-out 1 !important; }
+  .char-carry-bob-b { animation: carryBobB 1.8s ease-in-out 1 !important; }
+  @keyframes duskPass {
+    0% { background: rgba(255, 165, 95, 0); }
+    45% { background: rgba(255, 145, 75, 0.42); }
+    100% { background: rgba(255, 120, 65, 0.14); }
+  }
+  .dusk-pass-overlay {
+    position: absolute; inset: 0; pointer-events: none; z-index: 4;
+    animation: duskPass 1.9s ease-in-out forwards;
+  }
 
 
   /* === SOLID SOFT PINK THEME (불투명 연핑꾸) === */
@@ -1813,26 +1836,34 @@ const SCENES = {
       { s: "an", t: "럼레이즌이 엄~~청 맛있대~!", c: [["akito","default"], ["toya","default"], ["an","smug_lucky"]], bg: "hallway" },
       { s: "toya", t: "아… 미안, 시라이시. 도서위원 일을 마저 끝내야 해서…", c: [["akito","default"], ["toya","awkward_smile"], ["an","curious"]], bg: "hallway" },
       { s: "akito", t: "나도 돕기로 했어. 먼저 가.", c: [["akito","hand_talk_calm"], ["toya","awkward_smile"], ["an","curious"]], bg: "hallway" },
-      { s: "an", t: "아 그래?! 나도 도와줄까?!!", c: [["akito","default"], ["toya","alert"], ["an","happy"]], bg: "hallway" },
+      { s: "an", t: "아 그래? 나도 도와줄까~?!", c: [["akito","default"], ["toya","alert"], ["an","happy"]], bg: "hallway" },
       { s: "akito", t: "됐어. 둘이 할게.", c: [["akito","default"], ["toya","default"], ["an","curious"]], bg: "hallway" },
       { s: "an", t: "그래? 그럼 나 먼저 간다~!", c: [["akito","default"], ["toya","default"], ["an","smug_lucky"]], bg: "hallway" },
-      { s: null, t: "안이 손을 흔들며 뛰어갔다. 그리고… 의외로 일은 금방 끝났다.", c: [], bg: "hallway", fade: true },
-      { s: "toya", t: "어라? 둘이 하니까 생각보다 훨씬 빨리 끝났네.", c: [["akito","default"], ["toya","smile"]], bg: "hallway" },
-      { s: "akito", t: "당연하지. 가자, 슬슬 해 지겠어.", c: [["akito","default"], ["toya","default"]], bg: "hallway" },
+      { s: null, t: "", c: [["akito","default"], ["toya","default"]], bg: "hallway", sfx: "an_leave_fade" },
+      { s: null, t: "", c: [["akito","default"], ["toya","default"]], bg: "hallway", sfx: "carry_books", fx: "carry_books_bob" },
+      { s: null, t: "", c: [], bg: "hallway", fade: true, sfx: "time_pass_silent", fx: "dusk_time_pass" },
+      { s: "akito", t: "후우. 이제 다 한거지?", c: [["akito","relief_sweat"], ["toya","default"]], bg: "hallway" },
+      { s: "toya", t: "응, 아키토. 둘이 하니까 생각보다 훨씬 빨리 끝났네. 고마워.", c: [["akito","default"], ["toya","smile"]], bg: "hallway" },
+      { s: "akito", t: "뭘 이정도가지고, 슬슬 해 지겠어. 가자 토우야.", c: [["akito","default"], ["toya","smile"]], bg: "hallway" },
       { s: null, t: "〈하굣길 · 거리〉", c: [], bg: "street", fade: true },
-      { s: "toya", t: "…아키토. 나 때문에 미안.", c: [["akito","default"], ["toya","awkward_smile"]], bg: "street" },
-      { s: "akito", t: "응? 아냐, 괜찮아. 나중에 다 같이 가면 되지.", c: [["akito","relief_smile"], ["toya","smile"]], bg: "street" },
-      { s: "toya", t: "……!", c: [["akito","default"], ["toya","alert"]], bg: "street", emote: "bang" },
-      { s: "akito", t: "뭐야, 갑자기 왜 멈춰?", c: [["akito","hand_talk_calm"], ["toya","alert"]], bg: "street" },
-      { s: "toya", t: "저기… 인형 뽑기 기계가 있네.", c: [["akito","default"], ["toya","default"]], bg: "street" },
-      { s: "akito", t: "…하. 너 그거 뽑고 싶냐?", c: [["akito","smirk"], ["toya","sweat"]], bg: "street" },
-      { s: "toya", t: "아, 아니… 그냥 눈길이 가서.", c: [["akito","smirk"], ["toya","awkward_smile"]], bg: "street" },
-      { s: "akito", t: "잠깐 기다려 봐. 동전 여기 있어. 한번 하고 와.", c: [["akito","relief_smile"], ["toya","alert"]], bg: "street" },
-      { s: "toya", t: "…! 고마워, 아키토. 꼭 뽑아 볼게.", c: [["akito","relief_smile"], ["toya","smile"]], bg: "street" },
-      { s: null, t: "달칵, 철컥… 툭.", c: [["akito","default"], ["toya","default"]], bg: "street" },
-      { s: "toya", t: "…아키토. 뽑았어.", c: [["akito","default"], ["toya","smile"]], bg: "street" },
-      { s: "akito", t: "오, 한 번에? 제법인데.", c: [["akito","relief_smile"], ["toya","default"]], bg: "street" },
-      { s: null, t: "작은 인형을 두 손으로 꼭 쥔 토우야의 귀 끝이, 노을보다 조금 더 붉었다.", c: [["akito","relief_smile"], ["toya","smile"]], bg: "street" }
+      { s: "toya", t: "…아키토, 오늘은 고마웠어.", c: [["akito","default"], ["toya","smile"]], bg: "street" },
+      { s: "toya", t: "나 혼자라면 정말 늦게끝났을거야.", c: [["akito","default"], ["toya","awkward_smile"]], bg: "street" },
+      { s: "akito", t: "아니 뭘 이정도가지고.", c: [["akito","default"], ["toya","default"]], bg: "street" },
+      { s: "toya", t: "……!", c: [["akito","default"], ["toya","alert"]], bg: "street", emote: "bang_shake" },
+      { s: "akito", t: "뭐야, 토우야 왜그래?", c: [["akito","talk"], ["toya","alert"]], bg: "street" },
+      { s: "toya", t: "저기… 인형 뽑기 기계가 새로 생겼네...", c: [["akito","default"], ["toya","oh"]], bg: "street" },
+      { s: "akito", t: "…..", c: [["akito","wtf_math"], ["toya","oh"]], bg: "street" },
+      { s: "toya", t: "저 버튼들… 조작법은 뭐지…? 새로보는 형태의 인형뽑기 기계야….", c: [["akito","wtf_math"], ["toya","sweat_talk"]], bg: "street" },
+      { s: "akito", t: "…나 참, 잠깐 들렀다 가자.", c: [["akito","relief_sweat"], ["toya","alert"]], bg: "street" },
+      { s: "toya", t: "…! 고마워, 아키토….!", c: [["akito","default"], ["toya","smile"]], bg: "street" },
+      { s: null, t: "", c: [["akito","default"], ["toya","alert"]], bg: "street", sfx: "claw_machine", emote: "shake_tiny" },
+      { s: "toya", t: "…아키토!", c: [["akito","default"], ["toya","smile"]], bg: "street", emote: "shake_tiny" },
+      { s: "akito", t: "오, 한번에 뽑다니 제법인데. 너 답네.", c: [["akito","relief_smile"], ["toya","smile"]], bg: "street" },
+      { s: "toya", t: "헤헤… 고마워.", c: [["akito","relief_smile"], ["toya","awkward_smile"]], bg: "street" },
+      { s: "akito", t: "자, 그럼 가자.", c: [["akito","default"], ["toya","smile"]], bg: "street" },
+      { s: "toya", t: "응 아키토…!", c: [["akito","default"], ["toya","smile"]], bg: "street" },
+      { s: null, t: "", c: [["akito","default"], ["toya","smile"]], bg: "street", sfx: "walk_together" },
+      { s: null, t: "커다란 인형을 두 손으로 꼭 쥔 토우야의 귀 끝이, 노을보다 조금 더 붉었다.", c: [["toya","smile"]], solo: true, bg: "street" }
     ],
     next: "day2_hub"
   },
@@ -2904,6 +2935,102 @@ function playRunAwaySFX() {
   } catch (e) {}
 }
 
+function playAnLeaveFadeSFX() {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    for (let i = 0; i < 7; i++) {
+      const t = now + i * 0.24;
+      const vol = Math.max(0.015, 0.28 * Math.pow(0.66, i));
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(175 + (i % 2) * 28, t);
+      o.frequency.exponentialRampToValueAtTime(62, t + 0.09);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.12);
+    }
+  } catch (e) {}
+}
+
+function playCarryBooksSFX() {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    [0.0, 0.36, 0.72, 1.08, 1.44].forEach((dt, i) => {
+      const t = now + dt;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(115 + (i % 2) * 20, t);
+      o.frequency.exponentialRampToValueAtTime(48, t + 0.11);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.22, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.15);
+    });
+  } catch (e) {}
+}
+
+function playClawMachineSFX() {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    const c1 = ctx.createOscillator(), g1 = ctx.createGain();
+    c1.type = "square"; c1.frequency.setValueAtTime(780, now);
+    c1.frequency.exponentialRampToValueAtTime(240, now + 0.04);
+    g1.gain.setValueAtTime(0.001, now); g1.gain.linearRampToValueAtTime(0.18, now + 0.006);
+    g1.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+    c1.connect(g1); g1.connect(ctx.destination); c1.start(now); c1.stop(now + 0.07);
+    const c2 = ctx.createOscillator(), g2 = ctx.createGain();
+    c2.type = "sawtooth"; c2.frequency.setValueAtTime(260, now + 0.42);
+    c2.frequency.linearRampToValueAtTime(190, now + 0.72);
+    g2.gain.setValueAtTime(0.001, now + 0.42); g2.gain.linearRampToValueAtTime(0.14, now + 0.46);
+    g2.gain.exponentialRampToValueAtTime(0.001, now + 0.78);
+    c2.connect(g2); g2.connect(ctx.destination); c2.start(now + 0.42); c2.stop(now + 0.8);
+    const c3 = ctx.createOscillator(), g3 = ctx.createGain();
+    c3.type = "triangle"; c3.frequency.setValueAtTime(150, now + 1.18);
+    c3.frequency.exponentialRampToValueAtTime(48, now + 1.32);
+    g3.gain.setValueAtTime(0.001, now + 1.18); g3.gain.linearRampToValueAtTime(0.32, now + 1.2);
+    g3.gain.exponentialRampToValueAtTime(0.001, now + 1.36);
+    c3.connect(g3); g3.connect(ctx.destination); c3.start(now + 1.18); c3.stop(now + 1.38);
+  } catch (e) {}
+}
+
+function playWalkTogetherSFX() {
+  if (!soundOn) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    [0.0, 0.16, 0.46, 0.62, 0.92, 1.08, 1.38, 1.54].forEach((dt, i) => {
+      const t = now + dt;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(i % 2 === 0 ? 135 : 155, t);
+      o.frequency.exponentialRampToValueAtTime(52, t + 0.08);
+      const fade = i >= 6 ? 0.16 : 0.24;
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(fade, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.11);
+    });
+  } catch (e) {}
+}
+
 function playGrabSFX() {
   try {
     const ctx = getAudioCtx();
@@ -3027,7 +3154,8 @@ function renderChars(chars, speakerId, emote, noAutoAkito) {
     if ((emote === "wiggle" && isActive) || emote === "wiggle_both") {
       slot.classList.add("char-wiggle");
     }
-    if ((emote === "q" || emote === "bang" || emote === "bang_angry") && isActive) {
+    if ((emote === "q" || emote === "bang" || emote === "bang_angry" || emote === "bang_shake") && isActive) {
+      if (emote === "bang_shake") slot.classList.add("char-shake-short");
       const q = document.createElement("div");
       q.className = "char-emote-q";
       q.textContent = emote === "q" ? "?" : "!";
@@ -3223,7 +3351,24 @@ function renderCurrentLine() {
       if (ts) ts.classList.add("toya-pace");
     }, 30);
   }
-  const allSfx = ["stairs", "stairs_down", "stairs_heavy", "crash", "grab", "shove", "run_away", "heavy_give", "walk_end", "bell", "bell_morning", "bell_start", "bell_end", "bell_closing", "bag", "write", "door", "stand", "chalk_time", "smile_pause", "walk_steps", "thud3", "books_tumble"];
+  if (line.fx === "carry_books_bob") {
+    setTimeout(() => {
+      const akS = document.querySelector('.char-slot[data-char="akito"]');
+      const ts = document.querySelector('.char-slot[data-char="toya"]');
+      if (akS) akS.classList.add("char-carry-bob-a");
+      if (ts) ts.classList.add("char-carry-bob-b");
+    }, 30);
+  }
+  if (line.fx === "dusk_time_pass") {
+    const st = document.getElementById("stage");
+    if (st) {
+      const ov = document.createElement("div");
+      ov.className = "dusk-pass-overlay";
+      st.appendChild(ov);
+      setTimeout(() => { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 2000);
+    }
+  }
+  const allSfx = ["stairs", "stairs_down", "stairs_heavy", "crash", "grab", "shove", "run_away", "heavy_give", "walk_end", "bell", "bell_morning", "bell_start", "bell_end", "bell_closing", "bag", "write", "door", "stand", "chalk_time", "smile_pause", "walk_steps", "thud3", "books_tumble", "an_leave_fade", "carry_books", "time_pass_silent", "claw_machine", "walk_together"];
   if (allSfx.includes(line.sfx)) {
     speakerTag.style.display = "none";
     dialogueBox.style.display = "none";
@@ -3255,6 +3400,10 @@ function renderCurrentLine() {
     if (line.sfx === "run_away") {
       playRunAwaySFX();
     }
+    if (line.sfx === "an_leave_fade") playAnLeaveFadeSFX();
+    if (line.sfx === "carry_books") playCarryBooksSFX();
+    if (line.sfx === "claw_machine") playClawMachineSFX();
+    if (line.sfx === "walk_together") playWalkTogetherSFX();
     if (line.sfx === "bell" || line.sfx === "bell_end") playSchoolBellSFX("end");
     if (line.sfx === "bell_morning") playSchoolBellSFX("morning");
     if (line.sfx === "bell_start") playSchoolBellSFX("start");
@@ -3278,7 +3427,8 @@ function renderCurrentLine() {
     const waitMap = {
       bell: 4500, bell_end: 4500, bell_morning: 3800, bell_start: 4200, bell_closing: 4500,
       stairs: 2300, stairs_down: 2000, stairs_heavy: 2800, crash: 2200, heavy_give: 900, walk_end: 1500, bag: 1100, write: 1200, door: 850,
-      stand: 900, chalk_time: 2300, smile_pause: 1600, walk_steps: 2100, thud3: 3600, books_tumble: 1900, grab: 1650, shove: 950, run_away: 820
+      stand: 900, chalk_time: 2300, smile_pause: 1600, walk_steps: 2100, thud3: 3600, books_tumble: 1900, grab: 1650, shove: 950, run_away: 820,
+      an_leave_fade: 1900, carry_books: 1850, time_pass_silent: 1950, claw_machine: 1650, walk_together: 1850
     };
     const waitMs = line.banner ? 3000 : (waitMap[line.sfx] || 1200);
     window.__sfxNextTimer = setTimeout(() => {
